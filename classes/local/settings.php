@@ -68,6 +68,9 @@ final class settings {
         'exam' => ['duty' => 1, 'reminders' => '7,2'],
     ];
 
+    /** @var int earliest day of a reminder, counted back from the opening */
+    public const MAX_DAY = 60;
+
     /** @var int longest text above the practice run */
     public const MAX_INTRO = 2000;
 
@@ -140,7 +143,7 @@ final class settings {
         }
         $days = array_unique(array_map('intval', preg_split('/\s*[,;]\s*/', $text)));
         rsort($days);
-        return end($days) >= 1 && $days[0] <= 60 ? $days : null;
+        return end($days) >= 1 && $days[0] <= self::MAX_DAY ? $days : null;
     }
 
     /**
@@ -191,6 +194,16 @@ final class settings {
             unset($row->id);
             $DB->insert_record('quizaccess_practice', $row);
         }
+    }
+
+    /**
+     * Ends the practice run of a quiz. What people have tried stays, because it may count elsewhere.
+     *
+     * @param int $quizid number of the quiz
+     */
+    public static function switch_off(int $quizid): void {
+        global $DB;
+        $DB->delete_records('quizaccess_practice', ['quizid' => $quizid]);
     }
 
     /**

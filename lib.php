@@ -65,3 +65,23 @@ function quizaccess_practice_question_pluginfile(
     }
     send_stored_file($file, 0, 0, $forcedownload, $options);
 }
+
+/**
+ * Adds the practice page to the navigation of a course.
+ *
+ * @param navigation_node $navigation the node of the course
+ * @param stdClass $course the course
+ * @param context_course $context its context
+ */
+function quizaccess_practice_extend_navigation_course(navigation_node $navigation, stdClass $course, context_course $context) {
+    if ((int) $course->id === (int) SITEID || isguestuser() || !get_config('quizaccess_practice', 'coursepage')) {
+        return;
+    }
+    $navigation->add(
+        get_string('pluginname', 'quizaccess_practice'),
+        new moodle_url('/mod/quiz/accessrule/practice/practice.php', ['courseid' => $course->id]),
+        navigation_node::TYPE_CUSTOM,
+        null,
+        'quizaccess_practice'
+    );
+}

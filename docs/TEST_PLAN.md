@@ -48,6 +48,24 @@ A pass ends with `OK (... tests, ... assertions)`. Static checks: `moodle-plugin
 - [ ] TP-36 Switch JavaScript off. The button "Done" ticks a task off, and the whole run works.
 - [ ] TP-37 Use the keyboard only, then a screen reader. Each new task is read out once, and the focus is never lost.
 
+### Before the first attempt
+
+- [ ] TP-50 Set a quiz to "Needed once before the first attempt". Anna sees the card and no "Attempt quiz" button. After her practice run the button is there. Tom, the teacher, is never stopped.
+- [ ] TP-51 The same with attempts that Moodle prepared before the opening (site setting for pre-created attempts). The start form shows the card and refuses the start.
+- [ ] TP-52 Start the quiz in the Moodle app without a practice run. The app shows a readable sentence that names the browser. After the practice run the app starts the quiz as usual.
+- [ ] TP-53 Ben answers "This does not work for me" to everything and hands in. He can start the quiz.
+- [ ] TP-54 Add a question of a new type after Anna has practised. She is asked again, and the run brings only the new type.
+- [ ] TP-55 Anna has practised for one quiz. A second one of the course with the same types lets her in, one in another course does not. With "for a year" both do.
+- [ ] TP-56 Switch the duty on while Ben is in the middle of his attempt. He goes on without noticing.
+- [ ] TP-57 Let Ben through alone, then a group. Both start without a practice run.
+- [ ] TP-58 In the settings, write "soon" as days of the reminder. The form refuses it. A teacher without the right to manage practice runs does not see the field, and saving the quiz keeps the value.
+
+### Reminders and pages without a quiz
+
+- [ ] TP-60 A quiz opens in seven days. Run the task: only those who have not practised get a message, once, with the time in their own time zone. Somebody with a later opening gets it later. People who are suspended, exempt or staff get none. A hidden quiz sends none.
+- [ ] TP-61 Name the quiz `Filters < 5 kHz` and the course `Signals & Systems`. Both are right in the message, in the mail and on the phone.
+- [ ] TP-62 Switch on the practice page of courses and of the site. Each course has it in its menu, and the run brings all ways to answer. Switch them off: the menu entry is gone, and the address says so.
+
 ### Faults and misuse
 
 - [ ] TP-40 Stop the web server while a question is open and press "Next page". After at most six seconds a message says that there is no connection. The answer is still there, and the button works again once the server is back. The same with an answer 503 and with a server that accepts the request but never answers.

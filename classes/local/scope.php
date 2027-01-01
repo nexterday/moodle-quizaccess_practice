@@ -90,6 +90,21 @@ final class scope {
     }
 
     /**
+     * The same for somebody whose rights were checked before. Only for the quiz page and for tasks, not for own pages.
+     *
+     * @param stdClass $course the course
+     * @param stdClass|cm_info $cm the course module
+     * @param stdClass $quiz the quiz
+     * @param settings $settings settings of the practice run
+     * @param bool $preview whether the person only tries it
+     * @return self
+     */
+    public static function of_quiz(stdClass $course, $cm, stdClass $quiz, settings $settings, bool $preview): self {
+        $context = \context_module::instance($cm->id);
+        return new self($context, $course, $settings, $preview, $quiz, cm_info::create($cm));
+    }
+
+    /**
      * Practice in a course, without a quiz.
      *
      * @param int $courseid number of the course

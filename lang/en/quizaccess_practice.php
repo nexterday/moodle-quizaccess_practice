@@ -29,30 +29,71 @@ $string['again_all'] = 'Practise everything again';
 $string['again_missing'] = 'Practise what is missing';
 $string['back_to_quiz'] = 'Back to the quiz';
 $string['cachedef_profiles'] = 'Question techniques of each quiz';
+$string['card_again'] = 'Practise again';
+$string['card_closed'] = 'Before your first attempt, do a short practice run. Nothing is marked.';
+$string['card_done'] = 'Practice run done. You know how this quiz works.';
+$string['card_offer'] = 'You can try this quiz with easy questions first. Nothing is marked.';
+$string['card_staff'] = 'Students can try this quiz with easy questions first.';
 $string['coach_end'] = 'Well done. That was everything.';
 $string['coach_next'] = 'Well done. Go on to the next question.';
 $string['coach_tick'] = 'Done';
 $string['coach_trouble'] = 'This does not work for me';
 $string['continue_run'] = 'Go on with the practice run';
+$string['coursepage'] = 'Practice page in every course';
+$string['coursepage_desc'] = 'A page in the menu of each course with all ways to answer, without a quiz.';
+$string['defaultpreset'] = 'New quizzes';
+$string['defaultpreset_desc'] = 'What a new quiz starts with. Existing quizzes do not change.';
 $string['error_busy'] = 'Another window of yours is still working on this. Wait a moment, then try again.';
 $string['error_ended'] = 'Your login has ended. Log in again in a new tab, then come back to this page and load it again.';
 $string['error_norun'] = 'This practice run does not exist or belongs to somebody else.';
 $string['error_off'] = 'There is no practice run for this quiz.';
 $string['error_offline'] = 'There is no connection to the server. Your answer is still on this page. Wait a moment, then press the button again.';
 $string['error_pageoff'] = 'The practice page is switched off.';
+$string['error_reminders'] = 'Write one to five whole numbers from 1 to {$a}, with commas in between.';
+$string['event_gate_failed'] = 'Practice run could not be checked';
 $string['event_run_finished'] = 'Practice run finished';
 $string['event_run_started'] = 'Practice run started';
 $string['fact_clock'] = 'A clock runs, as in the exam. When it reaches zero, nothing happens here.';
 $string['fact_free'] = 'As in the exam, you can go back to earlier questions.';
 $string['fact_noclock'] = 'No clock runs. Take the time you need.';
 $string['fact_onward'] = 'As in the exam, you cannot go back to earlier questions.';
+$string['gate_closed'] = 'The quiz can start once the practice run is done.';
+$string['gate_closed_app'] = 'A short practice run is needed before your first attempt. Open this quiz in a browser and choose "Start the practice run".';
 $string['leave'] = 'Leave';
+$string['length_all'] = 'Everything, each time';
+$string['length_new'] = 'Only what somebody has not tried yet';
+$string['lockpreset'] = 'Lock this for teachers';
+$string['lockpreset_desc'] = 'Teachers do not see the setting in the quiz. New quizzes get the value above.';
+$string['messageprovider:reminder'] = 'Reminder of a practice run before a quiz';
 $string['nothing_counts'] = 'Practice run: nothing is marked';
 $string['pluginname'] = 'Exam practice run';
 $string['practice:exempt'] = 'Let people into a quiz without a practice run';
 $string['practice:manage'] = 'Manage the practice run of a quiz';
 $string['practice:viewreport'] = 'View who has done the practice run';
+$string['preset'] = 'Exam practice run';
+$string['preset_custom'] = 'Own settings';
+$string['preset_exam'] = 'Needed once before the first attempt';
+$string['preset_help'] = 'A short run with easy questions that look and work like those of this quiz. Students learn how to drag, flag, hand in and so on, before it counts. No real question is shown and nothing is marked.
+
+* **Offered**: a button on the page of the quiz.
+* **Needed once before the first attempt**: nobody can start before it is done. Students who have not practised get a message 7 and 2 days before the quiz opens.
+* **Own settings**: choose everything yourself.
+
+You can let single students or groups through without a practice run.';
+$string['preset_off'] = 'Off';
+$string['preset_offer'] = 'Offered';
 $string['privacy:metadata:question'] = 'Answers to sample questions are kept in the question engine of Moodle until the practice run is finished.';
+$string['reminder_duty'] = '"{$a->name}" in {$a->course} opens on {$a->time}.
+
+Before your first attempt, a short practice run is needed. It takes a few minutes, and nothing is marked. Do it on the device you will use:
+
+{$a->url}';
+$string['reminder_offer'] = '"{$a->name}" in {$a->course} opens on {$a->time}.
+
+You can try beforehand how the questions work. It takes a few minutes, and nothing is marked. Do it on the device you will use:
+
+{$a->url}';
+$string['reminder_subject'] = 'Practise before "{$a}"';
 $string['result_complete'] = 'You have tried everything';
 $string['result_count'] = '{$a->tried} of {$a->total} done';
 $string['result_deleted'] = 'Your answers are deleted. Only what you have tried is kept.';
@@ -119,6 +160,22 @@ $string['sample_truefalse_text'] = '<p>A kilobyte is larger than a megabyte.</p>
 $string['sample_truefalse_title'] = 'Kilobyte and megabyte';
 $string['sample_upload_text'] = '<p>Upload any small file that holds nothing private, for example an empty document. It is deleted when this practice run is over.</p>';
 $string['sample_upload_title'] = 'Hand in a file';
+$string['set_clock'] = 'Show a clock';
+$string['set_coach'] = 'Show the coach line';
+$string['set_duty'] = 'Practice run needed';
+$string['set_duty_help'] = 'The first attempt can only start once every way to answer was tried. "This does not work for me" counts as tried, so nobody gets stuck. Later attempts are not affected.';
+$string['set_intro'] = 'Text above the practice run';
+$string['set_intro_help'] = 'For example where to get help. It is shown on the start page of the practice run.';
+$string['set_length'] = 'Length';
+$string['set_reminders'] = 'Remind this many days before';
+$string['set_reminders_help'] = 'Up to five numbers with commas in between, for example "7, 2". Only students who have not practised get the message. Leave it empty for no reminder. It needs an opening date of the quiz.';
+$string['set_showtypes'] = 'Name the ways to answer';
+$string['set_showtypes_help'] = 'The list tells students which kinds of questions may come up. With "No", everybody practises all kinds, and the list tells nothing about this quiz.';
+$string['set_techniques'] = 'Ways to answer';
+$string['set_validity'] = 'A finished run counts for';
+$string['set_validity_help'] = 'When two quizzes need the same ways to answer, students do not have to practise them twice.';
+$string['sitepage'] = 'Practice page for the whole site';
+$string['sitepage_desc'] = 'A page for everybody with an account, for introduction weeks and the help desk. Its address: {$a}';
 $string['skill_certainty'] = 'Say how certain you are';
 $string['skill_change'] = 'Change an answer';
 $string['skill_check'] = 'Check an answer';
@@ -148,6 +205,7 @@ $string['skill_zoom'] = 'Make the text larger';
 $string['start_good'] = 'Good to know';
 $string['start_harmless'] = 'Nothing is marked. Your answers are deleted at the end.';
 $string['start_heading'] = 'Try the exam before the exam';
+$string['start_known'] = 'You know these already: {$a}. To try them again, choose "Practise everything again" at the end.';
 $string['start_lead'] = 'A practice run of about {$a} minutes, with easy questions that have nothing to do with the exam.';
 $string['start_missing'] = 'Only for teachers: there is no sample question for {$a}. Students practise without it.';
 $string['start_possible'] = 'may appear';
@@ -180,9 +238,14 @@ $string['task_onward'] = 'Go on to the next question. There is no way back.';
 $string['task_ordering'] = 'Drag an item to another place.';
 $string['task_other'] = 'Answer this question.';
 $string['task_review'] = 'Open the overview of all answers: press "{$a}".';
+$string['task_send_reminders'] = 'Remind of practice runs';
 $string['task_shorttext'] = 'Type the word into the field.';
 $string['task_submit'] = 'Hand in: press "{$a}".';
 $string['task_truefalse'] = 'Choose "True" or "False".';
 $string['task_upload'] = 'Upload a small file.';
 $string['task_zoom'] = 'Make the page larger: Ctrl and +, on a Mac Cmd and +. On a phone, spread two fingers.';
+$string['techniques_all'] = 'All that this quiz uses';
 $string['timeup'] = 'The time is up. In the exam, the quiz would now be handed in or closed. Here you can simply go on.';
+$string['validity_course'] = 'all quizzes of this course';
+$string['validity_quiz'] = 'this quiz only';
+$string['validity_year'] = 'all quizzes of this site, for a year';
