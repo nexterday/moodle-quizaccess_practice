@@ -24,3 +24,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - People and groups can be let through with a reason.
 - Own sample questions for a course or the site. A question that a quiz uses, or may draw at random, is never shown.
 - Source for own reports.
+- Backup and restore of the settings, of what people have tried and of who was let through. Edited backups are checked.
+- Course reset, and clean-up after a course, a quiz, a group or a person is deleted.
+- Export and deletion through the privacy tools of Moodle.
+- Task that deletes runs left open for seven days, and old data.
+- Guides for students, teachers, administrators and developers of question types.

@@ -3,34 +3,79 @@
 > [!NOTE]
 > Nobody should meet a drag and drop question for the first time in an exam. That thought is the whole reason for this plugin. There is no confirmed science behind it; it is made for fun.
 
-Try the exam before the exam: a short run through the question types and settings of a quiz, with harmless sample questions.
+Students try the handling of a Moodle quiz with easy questions, before the real quiz counts.
 
-Many points are lost because somebody meets a drag and drop question, the flag or the submit page for the first time in the
-exam. This quiz access rule is being built to take that surprise away. It is not ready for use yet; the
-[change log](CHANGELOG.md) says what exists so far.
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/overview-dark.svg"><img src="docs/images/overview-light.svg" width="100%" alt="Without a practice run, a student meets a question with a word to drag for the first time in the exam, while the clock runs, and asks: how does this work? With a practice run, the student tries dragging some days before. In the exam the student thinks about the answer only."></picture>
 
-## What holds from the first version on
+The plugin reads which kinds of questions and which settings a quiz uses. From that it builds a run of three to five minutes, with harmless questions
+from physics, IT and engineering. Students start it on the page of the quiz. No question of the quiz, no name of one and no
+category is ever shown.
 
-- No question, title, category or number of questions of the real quiz appears in the practice run.
-- The run is a question usage of its own. It creates no attempt, no grade and no event of the quiz.
-- The sample questions live outside of every question bank, so nobody can pick, edit or delete one by accident.
+## What happens when ...
 
-## Requirements
+The names are examples.
 
-Moodle 5.0 to 5.3, PHP 8.2 to 8.4, PostgreSQL or MariaDB. No other plugin and no outside service.
+### ... somebody has never dragged an answer?
 
-## Set-up
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/scene-1-dark.svg"><img src="docs/images/scene-1-light.svg" width="100%" alt="Three steps. A line at the top says: drag a word into the gap. The student drags the word ampere into the gap and the line says: done. At the end the answers are deleted, and only the list of what was tried is kept."></picture>
+
+**Student:** follows one line at the top. **Staff:** nothing to do. [What students see](docs/STUDENTS.md)
+
+### ... it does not work on a device?
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/scene-2-dark.svg"><img src="docs/images/scene-2-light.svg" width="100%" alt="Three steps. Dragging does not work on the tablet of Ben, and Ben presses the button: this does not work for me. The teacher sees on a list that dragging did not work for Ben. Ben gets help some days before the exam."></picture>
+
+**Student:** presses one button. **Staff:** look at "Who has practised" some days before. [The list for the help desk](docs/TEACHERS.md#who-has-practised)
+
+### ... the teacher changes the quiz afterwards?
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/scene-3-dark.svg"><img src="docs/images/scene-3-light.svg" width="100%" alt="Three steps. Anna has tried choosing and typing. The teacher adds a question with markers on a picture. Anna is asked again, and the new run holds only the markers."></picture>
+
+**Student:** practises the new kind only. **Staff:** nothing to do. [When somebody is asked again](docs/TEACHERS.md#when-somebody-is-asked-again)
+
+### ... somebody has no time to practise?
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/scene-4-dark.svg"><img src="docs/images/scene-4-light.svg" width="100%" alt="Three steps. Cara joined the course today and has no time to practise. The teacher lets Cara through and writes down a reason. Cara can start the exam at once."></picture>
+
+**Student:** nothing to do. **Staff:** one reason, one click. [Let people through](docs/TEACHERS.md#let-people-through)
+
+## What it cannot do
+
+- **It does not check the computer or the network.** It only shows whether a person can handle the questions on that device.
+- **It gives no score** and no hint about the content of the exam. That it makes results better is not shown by any study.
+- **The list of question types gives a little away.** It can be switched off. Then everybody practises all 14 ways to answer.
+- **The Moodle app cannot show the run.** It tells people to open the quiz in a browser.
+- **Question types from other plugins** need a sample of their own. Without one the run leaves them out.
+- **Own samples of a course** are not part of its backup.
+
+If the plugin itself has a fault, the quiz opens. A practice run never keeps somebody out of an exam by mistake.
+
+## Set it up
 
 1. Copy the folder to `mod/quiz/accessrule/practice` (Moodle 5.1 and later: `public/mod/quiz/accessrule/practice`).
 2. Open "Site administration > Notifications" and confirm the installation.
+3. Open the settings of a quiz. Under "Extra restrictions on attempts", set "Exam practice run" to "Offered" or "Needed once before the first attempt".
+4. Try it yourself: "Start the practice run" on the page of the quiz. Runs of staff do not count.
+
+It needs Moodle 5.0 to 5.3, PHP 8.2 to 8.4 and PostgreSQL or MariaDB. No other plugin and no outside service.
 
 ## Pages
 
 | You want to | Page |
 |:--|:--|
+| know what to do as a student | [docs/STUDENTS.md](docs/STUDENTS.md) |
+| use it in a quiz | [docs/TEACHERS.md](docs/TEACHERS.md) |
+| set it up for a site | [docs/ADMINISTRATORS.md](docs/ADMINISTRATORS.md) |
+| add a sample to your own question type | [docs/QUESTION_TYPES.md](docs/QUESTION_TYPES.md) |
 | test the plugin | [docs/TEST_PLAN.md](docs/TEST_PLAN.md) |
 | change the code | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | report a security problem | [SECURITY.md](SECURITY.md) |
-| upgrade | [UPGRADING.md](UPGRADING.md) |
+| upgrade | [UPGRADING.md](UPGRADING.md), [CHANGELOG.md](CHANGELOG.md) |
 
-Licence: GNU GPL v3 or later. Use at your own risk.
+## Colophon
+
+| Version | Moodle | Licence |
+|:--|:--|:--|
+| In development, see the [change log](CHANGELOG.md) | 5.0 to 5.3 | [GNU GPL v3 or later](LICENSE) |
+
+Copyright 2027 [Nexterday](https://github.com/nexterday). Use at your own risk.

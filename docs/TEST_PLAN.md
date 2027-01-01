@@ -80,6 +80,17 @@ A pass ends with `OK (... tests, ... assertions)`. Static checks: `moodle-plugin
 - [ ] TP-79 Install a question type that Moodle does not know. The page of samples lists it as missing, and runs leave it out. Choose a question for it, and runs bring it.
 - [ ] TP-80 Build an own report with the source "Exam practice run". Names, courses and ways to answer are right.
 
+### Copies, reset and deletion
+
+- [ ] TP-90 Duplicate a quiz with own settings. The copy has the settings, and nobody is let through or has practised.
+- [ ] TP-91 Back up the course with its people and groups, and restore it as a new course. Anna is ready there too, and the group that was let through is let through.
+- [ ] TP-92 Edit `quiz.xml` in a backup: an unknown choice, 999 days, a reason with a script, a way to answer that does not exist. The restore goes through, and nothing of it gets in.
+- [ ] TP-93 Reset the course together with the quiz attempts. Nobody has practised, people who were let through have to practise, groups and settings stay. Without the attempts, nothing changes.
+- [ ] TP-94 Delete a group, a student, the quiz and the course, one after the other. After each step the tables of the plugin hold nothing about it.
+- [ ] TP-95 Ask for the data of Anna and of the teacher who let Anna through. Anna gets runs, ways to answer, reminders and the reason. The teacher gets the reasons, without names. Delete both.
+- [ ] TP-96 Leave a run open for eight days and run the task "Delete old practice runs". The run and its answers are gone. Anna can begin a new one.
+- [ ] TP-97 Uninstall the plugin. No question, category, reference or question usage of it is left, and quizzes open as before.
+
 ### Faults and misuse
 
 - [ ] TP-40 Stop the web server while a question is open and press "Next page". After at most six seconds a message says that there is no connection. The answer is still there, and the button works again once the server is back. The same with an answer 503 and with a server that accepts the request but never answers.

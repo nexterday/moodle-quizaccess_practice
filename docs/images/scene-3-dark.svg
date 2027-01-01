@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 264" role="img" aria-labelledby="t">
+<title id="t">Three steps. Anna has tried choosing and typing. The teacher adds a question with markers on a picture. Anna is asked again, and the new run holds only the markers.</title>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<rect x="2" y="16" width="284" height="242" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="16" y="4" width="170" height="24" fill="#0d1117"/>
+<text x="24" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">1 Anna is ready</text>
+<path d="M26 79l7 8l13-16" fill="none" stroke="#6e7681" stroke-width="3"/>
+<text x="60" y="84" font-size="15" font-weight="400" fill="#9198a1" text-anchor="start" xml:space="preserve">choose an answer</text>
+<path d="M26 117l7 8l13-16" fill="none" stroke="#6e7681" stroke-width="3"/>
+<text x="60" y="122" font-size="15" font-weight="400" fill="#9198a1" text-anchor="start" xml:space="preserve">type a number</text>
+<text x="20" y="208" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">Anna has tried all that</text>
+<text x="20" y="231" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">this quiz needs.</text>
+<path d="M303 147l-12-9v18z" fill="#9198a1"/>
+<rect x="308" y="16" width="284" height="242" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="322" y="4" width="201" height="24" fill="#0d1117"/>
+<text x="330" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">2 the quiz changes</text>
+<path d="M332 79l7 8l13-16" fill="none" stroke="#6e7681" stroke-width="3"/>
+<text x="366" y="84" font-size="15" font-weight="400" fill="#9198a1" text-anchor="start" xml:space="preserve">choose an answer</text>
+<path d="M332 117l7 8l13-16" fill="none" stroke="#6e7681" stroke-width="3"/>
+<text x="366" y="122" font-size="15" font-weight="400" fill="#9198a1" text-anchor="start" xml:space="preserve">type a number</text>
+<rect x="333" y="146" width="17" height="17" fill="none" stroke="#5eead4" stroke-width="2.4"/>
+<text x="366" y="160" font-size="15" font-weight="700" fill="#5eead4" text-anchor="start" xml:space="preserve">markers</text>
+<text x="326" y="208" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">The teacher adds a new</text>
+<text x="326" y="231" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">kind of question.</text>
+<path d="M609 147l-12-9v18z" fill="#9198a1"/>
+<rect x="614" y="16" width="284" height="242" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="628" y="4" width="201" height="24" fill="#0d1117"/>
+<text x="636" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">3 only the new one</text>
+<rect x="639" y="70" width="17" height="17" fill="none" stroke="#5eead4" stroke-width="2.4"/>
+<text x="672" y="84" font-size="15" font-weight="700" fill="#5eead4" text-anchor="start" xml:space="preserve">markers</text>
+<text x="632" y="208" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">The next run is short:</text>
+<text x="632" y="231" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">one thing to try.</text>
+</g>
+</svg>

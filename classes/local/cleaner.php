@@ -32,6 +32,9 @@ final class cleaner {
     /** @var int how many runs are deleted at once */
     private const CHUNK = 500;
 
+    /** @var int days after which a run that nobody finished is deleted */
+    private const OPEN_DAYS = 7;
+
     /**
      * Deletes runs together with their answers.
      *
@@ -66,5 +69,79 @@ final class cleaner {
             $DB->delete_records("quizaccess_practice$table", ['quizid' => $quizid]);
         }
         quiz_reader::forget($quizid);
+    }
+
+    /**
+     * Deletes rows about people.
+     *
+     * @param string $where condition that fits all the tables, with named values
+     * @param array $params the values
+     * @param string[] $tables which tables
+     */
+    public static function delete_people(
+        string $where,
+        array $params,
+        array $tables = ['run', 'skill', 'exempt', 'sent']
+    ): void {
+        global $DB;
+        foreach ($tables as $table) {
+            if ($table === 'run') {
+                self::delete_runs($where, $params);
+            } else {
+                $DB->delete_records_select("quizaccess_practice_$table", $where, $params);
+            }
+        }
+    }
+
+    /**
+     * Deletes what belongs to a course itself. Its quizzes are deleted one by one before.
+     *
+     * @param int $courseid number of the course
+     */
+    public static function delete_course(int $courseid): void {
+        if ($courseid) {
+            self::delete_people('courseid = :courseid', ['courseid' => $courseid], ['run', 'skill']);
+            own_samples::delete_all($courseid);
+        }
+    }
+
+    /**
+     * Empties a course for the next people. Settings, own samples and groups that were let through stay.
+     *
+     * @param int $courseid number of the course
+     */
+    public static function reset_course(int $courseid): void {
+        global $DB;
+        if (!$courseid) {
+            return;
+        }
+        self::delete_people('courseid = :courseid', ['courseid' => $courseid], ['run', 'skill']);
+        $where = 'userid > 0 AND quizid IN (SELECT id FROM {quiz} WHERE course = :courseid)';
+        self::delete_people($where, ['courseid' => $courseid], ['exempt', 'sent']);
+        $DB->delete_records_select('quizaccess_practice_exempt', 'groupid > 0 AND groupid NOT IN (SELECT id FROM {groups})');
+    }
+
+    /**
+     * Deletes runs that were left open, old data, and rows of quizzes that are gone.
+     *
+     * @param int $days how many days data about people is kept, 0 for ever
+     */
+    public static function clean_up(int $days): void {
+        global $DB;
+        $now = \core\di::get(\core\clock::class)->time();
+        self::delete_runs(
+            'state <> :finished AND timemodified < :since',
+            ['finished' => run::FINISHED, 'since' => $now - self::OPEN_DAYS * DAYSECS]
+        );
+        if ($days > 0) {
+            $since = $now - $days * DAYSECS;
+            self::delete_runs('timemodified < :since', ['since' => $since]);
+            $old = 'COALESCE(timelast, 0) < :since1 AND COALESCE(timetrouble, 0) < :since2';
+            $DB->delete_records_select('quizaccess_practice_skill', $old, ['since1' => $since, 'since2' => $since]);
+            $DB->delete_records_select('quizaccess_practice_sent', 'timesent < :since', ['since' => $since]);
+        }
+        $lost = 'quizid > 0 AND quizid NOT IN (SELECT id FROM {quiz})';
+        self::delete_people($lost, []);
+        $DB->delete_records_select('quizaccess_practice', $lost);
     }
 }

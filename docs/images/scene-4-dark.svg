@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 264" role="img" aria-labelledby="t">
+<title id="t">Three steps. Cara joined the course today and has no time to practise. The teacher lets Cara through and writes down a reason. Cara can start the exam at once.</title>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<rect x="2" y="16" width="284" height="242" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="16" y="4" width="232" height="24" fill="#0d1117"/>
+<text x="24" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">1 no time to practise</text>
+<text x="26" y="80" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">Cara</text>
+<text x="94" y="80" font-size="15" font-weight="400" fill="#9198a1" text-anchor="start" xml:space="preserve">joined today</text>
+<text x="26" y="116" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve"></text>
+<text x="94" y="116" font-size="15" font-weight="700" fill="#ff9b8f" text-anchor="start" xml:space="preserve">not practised</text>
+<text x="20" y="208" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">The quiz would ask for</text>
+<text x="20" y="231" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">a practice run first.</text>
+<path d="M303 147l-12-9v18z" fill="#9198a1"/>
+<rect x="308" y="16" width="284" height="242" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="322" y="4" width="150" height="24" fill="#0d1117"/>
+<text x="330" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">2 let through</text>
+<text x="332" y="80" font-size="15" font-weight="400" fill="#9198a1" text-anchor="start" xml:space="preserve">Reason</text>
+<rect x="332" y="92" width="226" height="28" rx="3" fill="none" stroke="#6e7681" stroke-width="2"/>
+<text x="445.0" y="111" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="middle" xml:space="preserve">Joined today</text>
+<rect x="332" y="142" width="130" height="28" rx="3" fill="none" stroke="#5eead4" stroke-width="2"/>
+<text x="397.0" y="161" font-size="15" font-weight="700" fill="#5eead4" text-anchor="middle" xml:space="preserve">Let through</text>
+<text x="326" y="208" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">A teacher does it in two</text>
+<text x="326" y="231" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">clicks, or for a group.</text>
+<path d="M609 147l-12-9v18z" fill="#9198a1"/>
+<rect x="614" y="16" width="284" height="242" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="628" y="4" width="181" height="24" fill="#0d1117"/>
+<text x="636" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">3 the exam opens</text>
+<text x="638" y="80" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">Cara</text>
+<text x="706" y="80" font-size="15" font-weight="700" fill="#5eead4" text-anchor="start" xml:space="preserve">let through</text>
+<text x="632" y="208" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">At once. It can be taken</text>
+<text x="632" y="231" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">back, too.</text>
+</g>
+</svg>
