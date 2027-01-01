@@ -27,6 +27,14 @@ A pass ends with `OK (... tests, ... assertions)`. Static checks: `moodle-plugin
 - [ ] TP-04 Uninstall the plugin. No question and no category of it is left in the database.
 - [ ] TP-05 On a site that came from Moodle 4.5, run the task "Transfer question categories" after the samples exist. They still work, with their pictures.
 
+### Reading the quiz
+
+- [ ] TP-20 One quiz for each of the 16 question types of Moodle that can be answered. The technique fits: one and several answers of a multiple choice question differ, an essay with a file adds "Hand in a file".
+- [ ] TP-21 A random question from a category with true/false and drag and drop questions. Both techniques are named as possible. A random question from a category with only true/false questions makes this one certain.
+- [ ] TP-22 Add a question of a new type to a quiz, or remove one. The next visit knows it at once. A question changed inside of its bank is seen after ten minutes at the latest.
+- [ ] TP-23 Uninstall a question type that a quiz uses. The quiz page opens, the other techniques are still there.
+- [ ] TP-24 A question type that brings its own sample through the hook `collect_samples` is practised with it.
+
 ### Separation from the quiz
 
 - [ ] TP-10 Answer a sample question in a practice run. The quiz shows no attempt, the gradebook no grade and the log no event of the quiz.

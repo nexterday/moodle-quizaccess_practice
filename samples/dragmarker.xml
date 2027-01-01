@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="ddmarker">
+    <name><text>{{title}}</text></name>
+    <questiontext format="html"><text>{{text}}</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <file name="lever.png" encoding="base64">{{file:lever.png}}</file>
+    <drag><no>1</no><text>{{pivot}}</text><noofdrags>1</noofdrags></drag>
+    <drag><no>2</no><text>{{load}}</text><noofdrags>1</noofdrags></drag>
+    <drop><no>1</no><shape>circle</shape><coords>280,170;45</coords><choice>1</choice></drop>
+    <drop><no>2</no><shape>circle</shape><coords>120,98;45</coords><choice>2</choice></drop>
+  </question>
+</quiz>

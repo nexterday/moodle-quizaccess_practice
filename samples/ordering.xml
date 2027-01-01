@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="ordering">
+    <name><text>{{title}}</text></name>
+    <questiontext format="html"><text>{{text}}</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <layouttype>VERTICAL</layouttype>
+    <selecttype>ALL</selecttype>
+    <selectcount>0</selectcount>
+    <gradingtype>ABSOLUTE_POSITION</gradingtype>
+    <showgrading>HIDE</showgrading>
+    <numberingstyle>none</numberingstyle>
+    <shownumcorrect>0</shownumcorrect>
+    <answer fraction="100" format="html"><text>{{step1}}</text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="100" format="html"><text>{{step2}}</text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="100" format="html"><text>{{step3}}</text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="100" format="html"><text>{{step4}}</text><feedback format="html"><text></text></feedback></answer>
+  </question>
+</quiz>

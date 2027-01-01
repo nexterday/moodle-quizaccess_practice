@@ -30,6 +30,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use quizaccess_practice\local\sample_importer;
 use quizaccess_practice\local\sample_library;
 use quizaccess_practice\local\sample_source;
+use quizaccess_practice\local\techniques;
 
 /**
  * Creating, finding, replacing and removing samples.
@@ -54,13 +55,26 @@ final class sample_library_test extends \advanced_testcase {
         global $DB;
         $this->resetAfterTest();
         $this->setUser($this->getDataGenerator()->create_user());
+        $this->assertEqualsCanonicalizing(techniques::ANSWERING, sample_source::get_skills());
         foreach (sample_source::get_skills() as $skill) {
             $id = sample_library::get_question_id($skill);
             $question = \question_bank::load_question($id);
             $this->assertSame((int) context_system::instance()->id, (int) $question->contextid, $skill);
             $this->assertNull($DB->get_field('question', 'createdby', ['id' => $id]), $skill);
-            $this->assertStringNotContainsString('[[', $question->questiontext, $skill);
+            $this->assertStringNotContainsString('[[sample', $question->questiontext, $skill);
             $this->assertStringNotContainsString('{{', $question->questiontext, $skill);
+            // A student who does what the text says gets no surprise from a sample that is broken inside.
+            $usage = \question_engine::make_questions_usage_by_activity('quizaccess_practice', context_system::instance());
+            $usage->set_preferred_behaviour('deferredfeedback');
+            $slot = $usage->add_question($question);
+            $usage->start_all_questions();
+            $right = $usage->get_correct_response($slot);
+            if (!in_array($skill, ['essay', 'upload'])) {
+                $usage->process_action($slot, $right);
+                $usage->finish_all_questions();
+                $this->assertSame('gradedright', (string) $usage->get_question_state($slot), $skill);
+            }
+            $this->assertStringContainsString('que ', $usage->render_question($slot, new \question_display_options()), $skill);
         }
         $this->assertDebuggingNotCalled();
     }

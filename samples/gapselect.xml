@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="gapselect">
+    <name><text>{{title}}</text></name>
+    <questiontext format="html"><text>{{text}}</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <shuffleanswers>1</shuffleanswers>
+    <selectoption><text>{{faster}}</text><group>1</group></selectoption>
+    <selectoption><text>{{slower}}</text><group>1</group></selectoption>
+  </question>
+</quiz>

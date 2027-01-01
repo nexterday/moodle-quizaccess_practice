@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="ddwtos">
+    <name><text>{{title}}</text></name>
+    <questiontext format="html"><text>{{text}}</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <shuffleanswers>1</shuffleanswers>
+    <dragbox><text>{{thermometer}}</text><group>1</group></dragbox>
+    <dragbox><text>{{voltmeter}}</text><group>1</group></dragbox>
+    <dragbox><text>{{ruler}}</text><group>1</group></dragbox>
+  </question>
+</quiz>
