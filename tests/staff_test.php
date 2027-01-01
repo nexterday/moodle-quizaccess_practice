@@ -185,7 +185,7 @@ final class staff_test extends \advanced_testcase {
         $settings = settings::of_quiz($this->quiz->id);
         $this->assertSame(2, (new figures($this->get_cm(), $settings, 0))->count()['all']);
         $this->assertSame(['Own'], array_column(exemptions::get_all($this->get_cm()), 'reason'));
-        $this->assertSame('Lab &amp; 0', exemptions::get_all($this->get_cm())[0]->name);
+        $this->assertSame('Lab & 0', exemptions::get_all($this->get_cm())[0]->name);
     }
 
     /**
@@ -249,6 +249,18 @@ final class staff_test extends \advanced_testcase {
             $this->assertNotEmpty($event->get_name());
             $this->assertStringContainsString('report.php', $event->get_url()->out());
         }
+    }
+
+    /**
+     * The list gives plain names. The template escapes them, and doing it twice would show "&amp;".
+     */
+    public function test_names_are_plain(): void {
+        $this->setUser($this->teacher);
+        $cm = $this->get_cm();
+        exemptions::add($cm, 0, (int) $this->groups[0]->id, 'p<0.05 & more');
+        $row = exemptions::get_all($cm)[0];
+        $this->assertSame('Lab & 0', $row->name);
+        $this->assertSame('p<0.05 & more', $row->reason);
     }
 
     /**

@@ -25,7 +25,6 @@
 
 namespace quizaccess_practice\reportbuilder\local\systemreports;
 
-use context_module;
 use core_reportbuilder\local\entities\user;
 use core_reportbuilder\local\filters\boolean_select;
 use core_reportbuilder\local\filters\select;
@@ -87,9 +86,14 @@ class people extends system_report {
         $needed = count($figures->get_needed());
         $state = "CASE WHEN COALESCE(pt.tried, 0) >= $needed THEN 'ready' WHEN pe.userid IS NOT NULL THEN 'exempt'
                        WHEN COALESCE(pt.tried, 0) > 0 THEN 'part' ELSE 'none' END";
-        $this->add_people($user, $context);
+        $this->add_column_from_entity('user:fullnamewithlink');
+        $this->add_filter_from_entity('user:fullname');
         $this->add_state($state, $needed);
         $this->add_trouble($settings, (int) $cm->course, (int) $cm->instance, $u);
+        // Last, because on a phone they would push the state out of sight.
+        foreach ($user->get_identity_columns($context) as $column) {
+            $this->add_column($column);
+        }
         if (has_capability('quizaccess/practice:exempt', $context)) {
             $url = new moodle_url('/mod/quiz/accessrule/practice/exempt.php', ['cmid' => $cm->id, 'userid' => ':id']);
             $text = new lang_string('exempt', 'quizaccess_practice');
@@ -116,20 +120,6 @@ class people extends system_report {
             $values[$names[$name]] = $value;
         }
         return [preg_replace_callback('/(?<!:):(\w+)/', fn($match) => ':' . $names[$match[1]], $sql), $values];
-    }
-
-    /**
-     * Name and the fields that identify people on this site.
-     *
-     * @param user $user people
-     * @param context_module $context the quiz
-     */
-    private function add_people(user $user, context_module $context): void {
-        $this->add_column_from_entity('user:fullnamewithlink');
-        foreach ($user->get_identity_columns($context) as $column) {
-            $this->add_column($column);
-        }
-        $this->add_filter_from_entity('user:fullname');
     }
 
     /**

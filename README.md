@@ -72,10 +72,19 @@ It needs Moodle 5.0 to 5.3, PHP 8.2 to 8.4 and PostgreSQL or MariaDB. No other p
 | report a security problem | [SECURITY.md](SECURITY.md) |
 | upgrade | [UPGRADING.md](UPGRADING.md), [CHANGELOG.md](CHANGELOG.md) |
 
+## What was tried
+
+Version 1.0.0 passes 117 unit tests with 585 checks and 6 browser scenarios with 148 steps, on Moodle 5.0 with MariaDB and 5.3 with PostgreSQL.
+Students went through whole runs in Chromium, Firefox and WebKit,
+on a laptop and in phone width, also while the network was cut, hanging or answering 503. In a trial with 400 students, all of them finished without an error.
+Figures and cases are in the [test plan](docs/TEST_PLAN.md).
+
+Not tried yet: a real phone, a screen reader with a person, the real Moodle app, and a real exam. Try it on your own site first.
+
 ## Colophon
 
 | Version | Moodle | Licence |
 |:--|:--|:--|
-| In development, see the [change log](CHANGELOG.md) | 5.0 to 5.3 | [GNU GPL v3 or later](LICENSE) |
+| 1.0.0, beta | 5.0 to 5.3 | [GNU GPL v3 or later](LICENSE) |
 
 Copyright 2027 [Nexterday](https://github.com/nexterday). Use at your own risk.

@@ -132,9 +132,13 @@ final class run {
                 'timemodified' => $now,
             ];
             $usage = self::create_usage($scope, $plan);
+            // Both or none: questions without a run would never be deleted.
+            $transaction = $DB->start_delegated_transaction();
+            question_engine::save_questions_usage_by_activity($usage);
             $row->qubaid = $usage->get_id();
             $row->plan = $plan->to_json();
             $row->id = $DB->insert_record('quizaccess_practice_run', $row);
+            $transaction->allow_commit();
             $row->timefinished = null;
         } finally {
             $lock->release();
@@ -171,12 +175,12 @@ final class run {
      *
      * @param scope $scope quiz, course or site
      * @param plan $plan its plan
-     * @return question_usage_by_activity saved
+     * @return question_usage_by_activity not saved yet
      */
     private static function create_usage(scope $scope, plan $plan): question_usage_by_activity {
-        global $CFG, $DB;
+        global $CFG;
         require_once($CFG->libdir . '/questionlib.php');
-        // Samples are written outside of the transaction, so that the next person finds them at once.
+        // Samples are written here, before the transaction of the run, so that the next person finds them at once.
         $ids = [];
         foreach ($plan->get('slots') as $slot => $skill) {
             $own = own_samples::get_question_id($skill, $scope->get_course_id());
@@ -191,9 +195,6 @@ final class run {
             $usage->add_question(\question_bank::load_question($id));
         }
         $usage->start_all_questions();
-        $transaction = $DB->start_delegated_transaction();
-        question_engine::save_questions_usage_by_activity($usage);
-        $transaction->allow_commit();
         return $usage;
     }
 
