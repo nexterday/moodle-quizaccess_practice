@@ -100,12 +100,16 @@ class quizaccess_practice extends access_rule_base {
         } catch (\Throwable) {
             $done = false;
         }
-        $url = new moodle_url('/mod/quiz/accessrule/practice/practice.php', ['cmid' => $this->quizobj->get_cmid()]);
+        $cmid = $this->quizobj->get_cmid();
+        $url = new moodle_url('/mod/quiz/accessrule/practice/practice.php', ['cmid' => $cmid]);
+        $report = new moodle_url('/mod/quiz/accessrule/practice/report.php', ['cmid' => $cmid]);
+        $mayview = has_capability('quizaccess/practice:viewreport', $this->quizobj->get_context());
         return $OUTPUT->render_from_template('quizaccess_practice/card', [
             'url' => $url->out(false),
             'closed' => $this->is_closed(),
             'done' => $done,
             'staff' => $staff,
+            'reporturl' => $mayview ? $report->out(false) : '',
         ]);
     }
 

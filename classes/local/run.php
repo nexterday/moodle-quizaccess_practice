@@ -128,12 +128,12 @@ final class run {
                 'quizid' => $scope->get_quiz_id(),
                 'state' => self::IN_PROGRESS,
                 'preview' => (int) $scope->preview,
-                'plan' => $plan->to_json(),
                 'timestarted' => $now,
                 'timemodified' => $now,
             ];
             $usage = self::create_usage($scope, $plan);
             $row->qubaid = $usage->get_id();
+            $row->plan = $plan->to_json();
             $row->id = $DB->insert_record('quizaccess_practice_run', $row);
             $row->timefinished = null;
         } finally {
@@ -177,7 +177,14 @@ final class run {
         global $CFG, $DB;
         require_once($CFG->libdir . '/questionlib.php');
         // Samples are written outside of the transaction, so that the next person finds them at once.
-        $ids = array_map(fn($skill) => sample_library::get_question_id($skill), $plan->get('slots'));
+        $ids = [];
+        foreach ($plan->get('slots') as $slot => $skill) {
+            $own = own_samples::get_question_id($skill, $scope->get_course_id());
+            if ($own) {
+                $plan->use_own($skill);
+            }
+            $ids[$slot] = $own ?? sample_library::get_question_id($skill);
+        }
         $usage = question_engine::make_questions_usage_by_activity('quizaccess_practice', $scope->context);
         $usage->set_preferred_behaviour($plan->get('behaviour'));
         foreach ($ids as $id) {

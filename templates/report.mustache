@@ -1,0 +1,92 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quizaccess_practice/report
+
+    Staff page of a quiz.
+
+    @package    quizaccess_practice
+    @copyright  2027 Nexterday {@link https://github.com/nexterday}
+    @author     Nexterday
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Context variables required for this template:
+    * off - whether the quiz has no practice run
+    * nogroup - whether the person belongs to no group and may not see others
+    * groupmenu - HTML of the group menu of Moodle
+    * samplesurl - address of the sample questions, or empty
+    * show - whether there is something to show
+    * count, percent - how many are ready
+    * trouble - techniques that did not work
+    * table - HTML of the table
+    * mayexempt, exemptions - who was let through
+    * exempturl - address of the form for groups, empty without groups
+    * action, sesskey - for the buttons
+
+    Example context (json):
+    {
+        "off": false,
+        "nogroup": false,
+        "groupmenu": "",
+        "samplesurl": "samples.php?courseid=2",
+        "show": true,
+        "count": {"all": 40, "ready": 31},
+        "percent": 78,
+        "trouble": [{"name": "Drag labels onto a picture", "people": 3}],
+        "table": "",
+        "mayexempt": true,
+        "exempturl": "exempt.php?cmid=5",
+        "exemptions": [{"id": 1, "name": "Group 2", "reason": "Practised at the help desk", "isgroup": true}],
+        "action": "report.php?cmid=5",
+        "sesskey": "abc"
+    }
+}}
+<div class="quizaccess-practice-report">
+    <h2>{{#str}} report_title, quizaccess_practice {{/str}}</h2>
+    {{{groupmenu}}}
+    {{#off}}<p class="alert alert-info">{{#str}} report_off, quizaccess_practice {{/str}}</p>{{/off}}
+    {{^off}}{{#nogroup}}<p class="alert alert-info">{{#str}} report_nogroup, quizaccess_practice {{/str}}</p>{{/nogroup}}{{/off}}
+    {{#show}}
+        <p class="fs-5 mb-1">{{#str}} report_count, quizaccess_practice, {"ready": {{count.ready}}, "all": {{count.all}}} {{/str}}</p>
+        <div class="progress mb-4" role="progressbar" aria-label="{{#str}} report_ready, quizaccess_practice {{/str}}" aria-valuenow="{{percent}}" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar" style="width: {{percent}}%"></div>
+        </div>
+        {{#trouble.0}}
+            <h3 class="h5">{{#str}} report_stuck, quizaccess_practice {{/str}}</h3>
+            <ul class="mb-4">{{#trouble}}<li>{{name}}: {{people}}</li>{{/trouble}}</ul>
+        {{/trouble.0}}
+        {{{table}}}
+        {{#mayexempt}}
+            <h3 class="h5 mt-4">{{#str}} exempt_list, quizaccess_practice {{/str}}</h3>
+            {{^exemptions}}<p>{{#str}} exempt_none, quizaccess_practice {{/str}}</p>{{/exemptions}}
+            <ul class="list-unstyled quizaccess-practice-exemptions">
+                {{#exemptions}}
+                    <li>
+                        <span>{{#isgroup}}{{#str}} group {{/str}}: {{/isgroup}}{{name}}</span>
+                        <span class="text-body-secondary">{{reason}}</span>
+                        <form method="post" action="{{action}}">
+                            <input type="hidden" name="sesskey" value="{{sesskey}}">
+                            <button type="submit" name="delete" value="{{id}}" class="btn btn-sm btn-secondary">{{#str}} exempt_undo, quizaccess_practice {{/str}}<span class="visually-hidden">: {{name}}</span></button>
+                        </form>
+                    </li>
+                {{/exemptions}}
+            </ul>
+            {{#exempturl}}<a href="{{exempturl}}" class="btn btn-secondary">{{#str}} exempt_group, quizaccess_practice {{/str}}</a>{{/exempturl}}
+        {{/mayexempt}}
+    {{/show}}
+    {{#samplesurl}}<p class="mt-4"><a href="{{samplesurl}}">{{#str}} samples_title, quizaccess_practice {{/str}}</a></p>{{/samplesurl}}
+</div>

@@ -29,13 +29,15 @@
     * closed - whether the first attempt has to wait
     * done - whether nothing is missing
     * staff - whether the person only looks at it
+    * reporturl - address of the staff page, or empty
 
     Example context (json):
     {
         "url": "practice.php?cmid=5",
         "closed": true,
         "done": false,
-        "staff": false
+        "staff": false,
+        "reporturl": ""
     }
 }}
 <div class="quizaccess-practice-hint">
@@ -50,5 +52,8 @@
             {{/closed}}
         {{/staff}}
     </span>
-    <a href="{{url}}" class="btn btn-sm {{#closed}}btn-primary{{/closed}}{{^closed}}btn-secondary{{/closed}}">{{#done}}{{#str}} card_again, quizaccess_practice {{/str}}{{/done}}{{^done}}{{#str}} start_run, quizaccess_practice {{/str}}{{/done}}</a>
+    <span class="quizaccess-practice-hint-buttons">
+        <a href="{{url}}" class="btn btn-sm {{#closed}}btn-primary{{/closed}}{{^closed}}btn-secondary{{/closed}}">{{#done}}{{#str}} card_again, quizaccess_practice {{/str}}{{/done}}{{^done}}{{#str}} start_run, quizaccess_practice {{/str}}{{/done}}</a>
+        {{#reporturl}}<a href="{{reporturl}}" class="btn btn-sm btn-link">{{#str}} card_report, quizaccess_practice {{/str}}</a>{{/reporturl}}
+    </span>
 </div>

@@ -66,6 +66,20 @@ A pass ends with `OK (... tests, ... assertions)`. Static checks: `moodle-plugin
 - [ ] TP-61 Name the quiz `Filters < 5 kHz` and the course `Signals & Systems`. Both are right in the message, in the mail and on the phone.
 - [ ] TP-62 Switch on the practice page of courses and of the site. Each course has it in its menu, and the run brings all ways to answer. Switch them off: the menu entry is gone, and the address says so.
 
+### Staff page and own samples
+
+- [ ] TP-70 Open "Who has practised" from the quiz page as Tom. The number at the top, the list and the download agree. Anna is ready, Ben has tried two of three and could not type a word, Dora has not practised.
+- [ ] TP-71 Set the quiz to separate groups. A teacher of group 1 sees group 1 only: in the number, the list of difficulties, the table, the download and the list of those who were let through. Changing the number of the group in the address brings nobody else.
+- [ ] TP-72 A teacher without a group reads that there is nobody to show, and why. A student who opens the address is refused.
+- [ ] TP-73 Filter by "Did not work": the list for the help desk. Download it.
+- [ ] TP-74 Let Ben through with a reason. The quiz opens for him at once. Take it back, and he has to practise again. Try it with a group named `Lab & <b>1</b>`.
+- [ ] TP-75 Change the number in the address of the form to a teacher, to a student of another group, and to somebody outside of the course. Each is refused.
+- [ ] TP-76 Choose an own question for "Type a word" in the course. The next run shows it, with the task "Answer this question". Another course still gets the sample of the plugin.
+- [ ] TP-77 Add that question to a quiz, or its category as a random question. Runs that begin now no longer show it, and the page of samples says why.
+- [ ] TP-78 Delete that question in its bank, or edit it while somebody is in the middle of a run. The run goes on with the text it began with.
+- [ ] TP-79 Install a question type that Moodle does not know. The page of samples lists it as missing, and runs leave it out. Choose a question for it, and runs bring it.
+- [ ] TP-80 Build an own report with the source "Exam practice run". Names, courses and ways to answer are right.
+
 ### Faults and misuse
 
 - [ ] TP-40 Stop the web server while a question is open and press "Next page". After at most six seconds a message says that there is no connection. The answer is still there, and the button works again once the server is back. The same with an answer 503 and with a server that accepts the request but never answers.

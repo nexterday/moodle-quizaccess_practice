@@ -84,15 +84,16 @@ final class coach {
         foreach ($plan->get_open_tasks($page) as [$skill, $slot]) {
             $question = $plan->get('slots')[$slot] ?? '';
             $answer = $skill === $question;
+            $own = $answer && in_array($skill, $plan->get('own'), true);
             $tasks[] = [
                 'skill' => $skill,
-                'text' => self::get_text($skill, $question),
+                'text' => $own ? get_string('task_other', 'quizaccess_practice') : self::get_text($skill, $question),
                 'kind' => match (true) {
                     in_array($skill, self::ON_SERVER, true) => 'server',
                     $answer => self::KINDS[$skill] ?? 'fill',
                     default => $skill,
                 },
-                'need' => $answer ? self::FIELDS[$skill] ?? 1 : 1,
+                'need' => $answer && !$own ? self::FIELDS[$skill] ?? 1 : 1,
                 'manual' => in_array($skill, self::MANUAL, true),
                 'box' => $slot ? $box($slot) : '',
             ];

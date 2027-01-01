@@ -131,6 +131,32 @@ final class techniques {
     }
 
     /**
+     * All ways to answer on this site, with one for each question type we do not know.
+     *
+     * @return string[]
+     */
+    public static function get_all(): array {
+        $known = [...array_keys(self::BY_TYPE), ...array_keys(self::BY_OPTIONS), ...self::NOTHING];
+        $others = array_diff(array_keys(\core_component::get_plugin_list('qtype')), $known);
+        return self::sort([...self::ANSWERING, ...array_map(fn($type) => self::OTHER . $type, $others)]);
+    }
+
+    /**
+     * Question types that may need a technique.
+     *
+     * @param string $skill name of the technique
+     * @return string[]
+     */
+    public static function get_types(string $skill): array {
+        return match (true) {
+            str_starts_with($skill, self::OTHER) => [substr($skill, strlen(self::OTHER))],
+            in_array($skill, ['chooseone', 'choosemany'], true) => ['multichoice', 'calculatedmulti'],
+            in_array($skill, ['essay', 'upload'], true) => ['essay'],
+            default => array_keys(self::BY_TYPE, $skill, true),
+        };
+    }
+
+    /**
      * Name of a technique for people.
      *
      * @param string $skill name of the technique

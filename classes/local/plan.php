@@ -91,6 +91,7 @@ final class plan {
             'v' => self::FORMAT,
             'slots' => $slots,
             'extra' => $extra,
+            'own' => [],
             'handling' => array_values($handling),
             'tasks' => $tasks,
             'behaviour' => $profile->behaviour,
@@ -165,6 +166,15 @@ final class plan {
     }
 
     /**
+     * Notes that the question of a technique was chosen by staff. Nobody knows how many gaps it has, so its task is general.
+     *
+     * @param string $skill name of the technique
+     */
+    public function use_own(string $skill): void {
+        $this->data['own'][] = $skill;
+    }
+
+    /**
      * Minutes this run takes.
      *
      * @return int
@@ -196,7 +206,7 @@ final class plan {
     /**
      * One value of the plan.
      *
-     * @param string $name slots, extra, handling, behaviour, free, paged, coach, seconds, timeup or furthest
+     * @param string $name slots, extra, own, handling, behaviour, free, paged, coach, seconds, timeup or furthest
      * @return mixed
      */
     public function get(string $name): mixed {
