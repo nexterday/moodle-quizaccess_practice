@@ -25,6 +25,28 @@ Styles of Exam practice run. Colours come from Bootstrap, so light and dark mode
     max-width: 44rem;
 }
 
+.quizaccess-practice-hint {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    padding: 0.75rem 1rem;
+    text-align: start;
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius-lg, 0.5rem);
+}
+
+@media (max-width: 575.98px) {
+    .quizaccess-practice-hint {
+        grid-template-columns: auto 1fr;
+    }
+
+    .quizaccess-practice-hint .btn {
+        grid-column: 2;
+        justify-self: start;
+    }
+}
+
 .quizaccess-practice-skills {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
@@ -86,6 +108,7 @@ Styles of Exam practice run. Colours come from Bootstrap, so light and dark mode
     transition: background-color 0.2s;
 }
 
+.quizaccess-practice-mark.done,
 .quizaccess-practice-coach.done .quizaccess-practice-mark,
 .quizaccess-practice-result .done .quizaccess-practice-mark {
     position: relative;
@@ -93,6 +116,7 @@ Styles of Exam practice run. Colours come from Bootstrap, so light and dark mode
     border-color: var(--bs-success);
 }
 
+.quizaccess-practice-mark.done::after,
 .quizaccess-practice-coach.done .quizaccess-practice-mark::after,
 .quizaccess-practice-result .done .quizaccess-practice-mark::after {
     content: "";
@@ -109,6 +133,14 @@ Styles of Exam practice run. Colours come from Bootstrap, so light and dark mode
 .quizaccess-practice-result .trouble .quizaccess-practice-mark {
     background: var(--bs-warning);
     border-color: var(--bs-warning);
+}
+
+/* The start form of the quiz is 600 pixels wide, also on a phone. This makes it fit when the card is inside. */
+@media (max-width: 600px) {
+    .moodle-dialogue-base .moodle-dialogue.mod_quiz_preflight_popup:has(.quizaccess-practice-hint) {
+        inset-inline: 0;
+        width: 100% !important; /* stylelint-disable-line declaration-no-important */
+    }
 }
 
 /* The quiz uses links here. A button puts its number in the middle, below the coloured field. */

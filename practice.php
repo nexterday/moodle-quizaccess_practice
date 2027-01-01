@@ -26,6 +26,7 @@
 // phpcs:ignore moodle.Files.RequireLogin.Missing -- scope logs in and checks the rights.
 require(__DIR__ . '/../../../../config.php');
 
+use quizaccess_practice\local\credit;
 use quizaccess_practice\local\run;
 use quizaccess_practice\local\scope;
 use quizaccess_practice\output\practice_page;
@@ -46,7 +47,7 @@ $last = run::find($scope, run::FINISHED);
 
 if ($action !== '') {
     require_sesskey();
-    $only = null;
+    $only = $action === 'start' ? credit::get_open($USER->id, $scope) : null;
     if ($action === 'missing' && $last) {
         $only = array_filter($last->plan->get_skills(), fn($skill) => !$last->plan->is_done($skill));
     }

@@ -25,6 +25,7 @@
 
 namespace quizaccess_practice\output;
 
+use quizaccess_practice\local\credit;
 use quizaccess_practice\local\plan;
 use quizaccess_practice\local\run;
 use quizaccess_practice\local\scope;
@@ -61,19 +62,20 @@ final class practice_page implements renderable, templatable {
      * @return array
      */
     public function export_for_template(renderer_base $output): array {
+        global $USER;
         $intro = $this->scope->settings->get('intro');
         $data = [
             'action' => $this->scope->get_url()->out(false),
             'sesskey' => sesskey(),
             'backurl' => $this->scope->get_back_url()->out(false),
             'quiz' => $this->scope->quiz !== null,
-            'intro' => $intro === '' ? '' : format_text($intro, FORMAT_HTML, ['context' => $this->scope->context]),
+            'intro' => $intro === '' ? '' : format_text($intro, FORMAT_MOODLE, ['context' => $this->scope->context]),
             'preview' => $this->scope->preview,
         ];
         if (!$this->open && $this->last) {
             return $data + ['result' => $this->export_result($this->last->plan)];
         }
-        $plan = $this->open ? $this->open->plan : run::make_plan($this->scope);
+        $plan = $this->open ? $this->open->plan : run::make_plan($this->scope, credit::get_open($USER->id, $this->scope));
         return $data + ['start' => $this->export_start($plan)];
     }
 
@@ -84,7 +86,9 @@ final class practice_page implements renderable, templatable {
      * @return array
      */
     private function export_start(plan $plan): array {
-        $answering = array_intersect($plan->get_skills(), [...$this->scope->get_answering()]);
+        $all = $this->scope->get_answering();
+        $answering = array_intersect($plan->get_skills(), $all);
+        $known = array_diff($all, $answering);
         $possible = $this->scope->get_profile()->possible;
         $missing = $this->scope->get_without_sample();
         $facts = [];
@@ -99,6 +103,7 @@ final class practice_page implements renderable, templatable {
                 'name' => techniques::get_label($skill),
                 'possible' => in_array($skill, $possible, true),
             ], array_values($answering)),
+            'known' => implode(', ', array_map([techniques::class, 'get_label'], $known)),
             'facts' => $facts,
             'missing' => $this->scope->preview && $missing
                 ? implode(', ', array_map([techniques::class, 'get_label'], $missing)) : '',

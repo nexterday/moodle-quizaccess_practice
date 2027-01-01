@@ -1,5 +1,8 @@
 # Exam practice run
 
+> [!NOTE]
+> Nobody should meet a drag and drop question for the first time in an exam. That thought is the whole reason for this plugin. There is no confirmed science behind it; it is made for fun.
+
 Try the exam before the exam: a short run through the question types and settings of a quiz, with harmless sample questions.
 
 Many points are lost because somebody meets a drag and drop question, the flag or the submit page for the first time in the

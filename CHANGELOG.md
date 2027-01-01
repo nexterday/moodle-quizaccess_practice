@@ -15,3 +15,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - Coach line: one small task at a time, ticked off by itself. Works without JavaScript too.
 - Result card with what was tried, what is missing and what did not work.
 - A check before each page is sent, so an outage or an ended login does not cost an answer.
+- A practice run can be needed once before the first attempt. Staff can let single people or groups through. A fault never keeps somebody out.
+- What somebody has tried counts for other quizzes of the course, for this quiz only, or for a year.
+- Reminders some days before the opening, for those who have not practised.
+- Practice pages for a course and for the whole site, without a quiz.
+- Presets in the settings of the quiz, with a default and a lock for the site.
