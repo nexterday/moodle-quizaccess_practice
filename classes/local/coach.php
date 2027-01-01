@@ -84,17 +84,20 @@ final class coach {
         foreach ($plan->get_open_tasks($page) as [$skill, $slot]) {
             $question = $plan->get('slots')[$slot] ?? '';
             $answer = $skill === $question;
+            // Nobody knows how such a question keeps its answer. Any change counts, and the person can say it is done.
+            $foreign = str_starts_with($skill, techniques::OTHER);
             $own = $answer && in_array($skill, $plan->get('own'), true);
             $tasks[] = [
                 'skill' => $skill,
                 'text' => $own ? get_string('task_other', 'quizaccess_practice') : self::get_text($skill, $question),
                 'kind' => match (true) {
                     in_array($skill, self::ON_SERVER, true) => 'server',
+                    $foreign => 'move',
                     $answer => self::KINDS[$skill] ?? 'fill',
                     default => $skill,
                 },
                 'need' => $answer && !$own ? self::FIELDS[$skill] ?? 1 : 1,
-                'manual' => in_array($skill, self::MANUAL, true),
+                'manual' => $foreign || in_array($skill, self::MANUAL, true),
                 'box' => $slot ? $box($slot) : '',
             ];
         }

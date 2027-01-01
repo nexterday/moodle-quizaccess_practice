@@ -58,6 +58,7 @@ A pass ends with `OK (... tests, ... assertions)`. Static checks: `moodle-plugin
 - [ ] TP-55 Anna has practised for one quiz. A second one of the course with the same types lets her in, one in another course does not. With "for a year" both do.
 - [ ] TP-56 Switch the duty on while Ben is in the middle of his attempt. He goes on without noticing.
 - [ ] TP-57 Let Ben through alone, then a group. Both start without a practice run.
+- [ ] TP-59 Change the settings while Anna is in the middle of a run. She finishes it as it is. Switch the practice run off: her page says so and leads back to the quiz.
 - [ ] TP-58 In the settings, write "soon" as days of the reminder. The form refuses it. A teacher without the right to manage practice runs does not see the field, and saving the quiz keeps the value.
 
 ### Reminders and pages without a quiz
@@ -77,8 +78,17 @@ A pass ends with `OK (... tests, ... assertions)`. Static checks: `moodle-plugin
 - [ ] TP-76 Choose an own question for "Type a word" in the course. The next run shows it, with the task "Answer this question". Another course still gets the sample of the plugin.
 - [ ] TP-77 Add that question to a quiz, or its category as a random question. Runs that begin now no longer show it, and the page of samples says why.
 - [ ] TP-78 Delete that question in its bank, or edit it while somebody is in the middle of a run. The run goes on with the text it began with.
-- [ ] TP-79 Install a question type that Moodle does not know. The page of samples lists it as missing, and runs leave it out. Choose a question for it, and runs bring it.
+- [ ] TP-79 Install a question type that Moodle does not know. The page of samples lists it as missing, and runs leave it out. Choose a question for it, and runs bring it. The button "Done" is there, because the plugin cannot know how such a question keeps its answer.
 - [ ] TP-80 Build an own report with the source "Exam practice run". Names, courses and ways to answer are right.
+
+### A full hall
+
+Data: one course, 400 students in ten groups with separate groups (every twentieth in no group), names such as `Łukasz`, `عمر`, `李雷` and `O'Brien`, a quiz with six kinds of questions. Half of them have tried everything, 50 of these had trouble with dragging, three are let through.
+
+- [ ] TP-63 Two days before the opening, run the reminder task. 197 people get one message. A second run sends none.
+- [ ] TP-64 All 400 log in, practise and hand in, eight at the same time. Nobody sees an error. Afterwards no question usage of a practice run is left.
+- [ ] TP-65 Open "Who has practised" for the 400. The number on top is right, the page opens within a second, and on a phone the state stands beside the name.
+- [ ] TP-66 Back up and restore the course with its people. The copy shows the same numbers.
 
 ### Copies, reset and deletion
 
@@ -104,6 +114,23 @@ A pass ends with `OK (... tests, ... assertions)`. Static checks: `moodle-plugin
 
 - [ ] TP-10 Answer a sample question in a practice run. The quiz shows no attempt, the gradebook no grade and the log no event of the quiz.
 - [ ] TP-11 Copy the address of a picture in a practice run and open it as another student, and as administrator. Both get "file not found".
+
+### Look
+
+- [ ] TP-85 Each page at 390, 768, 1366 and 1920 pixels, in light and dark mode (Moodle 5.3) and in a language written from right to left. Nothing is cut or wider than the page.
+- [ ] TP-86 A whole run in Chrome, Firefox and Safari: dragging, text editor and upload tick themselves off.
+
+## Measured
+
+Version 1.0.0 on 1 January 2027, all in containers on one laptop with other work running, Moodle 5.0 with MariaDB and 5.3 with PostgreSQL. Each value is for 5.0 / 5.3.
+
+| What | Value |
+|:--|:--|
+| 400 students, 8 at once, from login to result | 193 s / 300 s, no error |
+| Save a page and open the next one, middle of about 1000 | 165 ms / 416 ms |
+| The check before a first attempt, each person | 2 ms / 3 ms |
+| 197 reminders | 1.2 s / 1.7 s |
+| Backup and restore of the course with 400 people | 4 s / 7 s |
 
 ## Tracing a fault
 

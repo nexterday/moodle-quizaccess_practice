@@ -12,7 +12,8 @@ Open the settings of the quiz, section "Extra restrictions on attempts", "Exam p
 | Own settings | You choose each part yourself |
 
 With "Own settings" you can also choose which ways to answer are practised, whether there is a clock, whether the line with the tasks is shown, when
-reminders are sent, and for how long a run counts. Somebody who is in the middle of a run or of the quiz is not affected by a change.
+reminders are sent, and for how long a run counts. A change counts from the
+next run on. Somebody who is in the middle of a run finishes it as it is. Only "Off" ends it at once.
 
 The run follows the quiz: one or several questions on a page, with or without a way back, with a clock if there is a time limit, with "Check" if the
 quiz has it. For questions drawn at random, every kind that could come up is practised.

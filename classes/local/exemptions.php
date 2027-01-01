@@ -100,8 +100,9 @@ final class exemptions {
             }
             $user = new stdClass();
             username_load_fields_from_object($user, $row, 'user_');
+            // Plain text. The template escapes it.
             $name = $row->groupid
-                ? format_string($row->groupname, true, ['context' => \context_course::instance($cm->course)])
+                ? format_string($row->groupname, true, ['context' => \context_course::instance($cm->course), 'escape' => false])
                 : fullname($user, has_capability('moodle/site:viewfullnames', $cm->context));
             $result[] = (object) [
                 'id' => (int) $row->id, 'name' => $name, 'reason' => $row->reason, 'isgroup' => (bool) $row->groupid,

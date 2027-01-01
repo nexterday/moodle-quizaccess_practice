@@ -292,4 +292,68 @@ final class run_test extends \advanced_testcase {
         $run = run::start(scope::for_quiz($this->quiz->cmid), ['nonsense']);
         $this->assertContains('truefalse', $run->plan->get_skills(), 'Nothing known means everything.');
     }
+
+    /**
+     * New settings count from the next run on. Only "off" ends a run.
+     */
+    public function test_settings_changed_in_the_middle(): void {
+        global $DB;
+        $this->setUser($this->student);
+        $run = run::start(scope::for_quiz($this->quiz->cmid));
+        $run->visit(0);
+        $values = ['coach' => 0, 'clock' => 0, 'techniques' => ['number'], 'length' => 'all'];
+        settings::from_array(settings::CUSTOM, $values)->save($this->quiz->id);
+        $run = run::load($run->get_id());
+        $this->assertSame(['truefalse', 'number'], array_values($run->plan->get('slots')));
+        $this->send($run, 0, ['answer' => 1]);
+        $run->finish();
+        $this->assertTrue(run::load($run->get_id())->is_finished());
+
+        $next = run::start(scope::for_quiz($this->quiz->cmid));
+        $this->assertContains('number', $next->plan->get('slots'));
+        $this->assertNotContains('truefalse', $next->plan->get('slots'));
+        $this->assertFalse($next->plan->get('coach'));
+        settings::switch_off($this->quiz->id);
+        $this->expectExceptionMessage(get_string('error_off', 'quizaccess_practice'));
+        scope::for_run($next->get_row());
+    }
+
+    /**
+     * Each part can be switched off alone, and the run still goes from start to end.
+     *
+     * @param array $values settings
+     * @param string[] $expected kinds of questions
+     * @dataProvider parts_provider
+     */
+    #[DataProvider('parts_provider')]
+    public function test_each_part_alone(array $values, array $expected): void {
+        settings::from_array(settings::CUSTOM, $values)->save($this->quiz->id);
+        $this->setUser($this->student);
+        $run = run::start(scope::for_quiz($this->quiz->cmid));
+        $slots = array_values($run->plan->get('slots'));
+        $this->assertSame([], array_diff($expected, $slots));
+        // A question can be added to practise how to change an answer.
+        $this->assertSame(isset($values['showtypes']), count($slots) > 3);
+        $this->assertSame((bool) ($values['coach'] ?? 1), (bool) $run->plan->get('coach'));
+        $run->visit(0);
+        $this->send($run, 0, []);
+        $run->finish();
+        $this->assertTrue($run->is_finished());
+    }
+
+    /**
+     * Settings with one part switched off.
+     *
+     * @return array
+     */
+    public static function parts_provider(): array {
+        return [
+            'nothing switched off' => [[], ['truefalse', 'number']],
+            'no coach line' => [['coach' => 0], ['truefalse', 'number']],
+            'no clock' => [['clock' => 0], ['truefalse', 'number']],
+            'no list of kinds' => [['showtypes' => 0], ['truefalse', 'number', 'dragtext', 'essay']],
+            'one kind only' => [['techniques' => ['number']], ['number']],
+            'for this quiz only' => [['validity' => 'quiz'], ['truefalse', 'number']],
+        ];
+    }
 }

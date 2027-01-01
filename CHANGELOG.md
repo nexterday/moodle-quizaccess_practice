@@ -4,6 +4,10 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [1.0.0] - 2027-01-01
+
+First version, as a beta.
+
 ### Added
 
 - Sample questions in a category of their own that no question bank shows.

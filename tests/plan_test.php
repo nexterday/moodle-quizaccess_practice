@@ -137,6 +137,20 @@ final class plan_test extends \advanced_testcase {
     }
 
     /**
+     * Nobody knows how a question of another plugin keeps its answer. The person can always say that it is done.
+     */
+    public function test_unknown_type_can_be_ticked(): void {
+        $profile = new quiz_profile(['type_unknown', 'number'], []);
+        $plan = plan::make(['type_unknown', 'number'], [], $profile, true, 0.0);
+        $tasks = [];
+        foreach ([0, 1] as $page) {
+            $tasks += array_column(coach::describe($plan, $page, fn($slot) => "q$slot"), null, 'skill');
+        }
+        $this->assertSame(['move', true], [$tasks['type_unknown']['kind'], $tasks['type_unknown']['manual']]);
+        $this->assertSame(['fill', false], [$tasks['number']['kind'], $tasks['number']['manual']]);
+    }
+
+    /**
      * Wrong values in settings fall back to the defaults.
      */
     public function test_settings_are_checked(): void {

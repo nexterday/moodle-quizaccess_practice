@@ -57,14 +57,16 @@ $PAGE->navbar->add(get_string('report_title', 'quizaccess_practice'));
 
 $groupid = (int) groups_get_activity_group($cm, true);
 $settings = settings::of_quiz($cm->instance);
+$nogroup = access::get_groups($cm) === [];
 $data = [
     'off' => !$settings,
-    'nogroup' => access::get_groups($cm) === [],
-    'groupmenu' => groups_print_activity_menu($cm, $url, true),
+    'nogroup' => $nogroup,
+    // Without a group the menu would say "All participants", which is not true.
+    'groupmenu' => $nogroup ? '' : groups_print_activity_menu($cm, $url, true),
     'samplesurl' => has_capability('quizaccess/practice:manage', context_course::instance($cm->course))
         ? (new moodle_url('/mod/quiz/accessrule/practice/samples.php', ['courseid' => $cm->course]))->out(false) : '',
 ];
-if ($settings && !$data['nogroup']) {
+if ($settings && !$nogroup) {
     $figures = new figures($cm, $settings, $groupid);
     $count = $figures->count();
     $trouble = [];
