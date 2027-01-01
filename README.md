@@ -83,8 +83,8 @@ Not tried yet: a real phone, a screen reader with a person, the real Moodle app,
 
 ## Colophon
 
-| Version | Moodle | Licence |
-|:--|:--|:--|
-| 1.0.0, beta | 5.0 to 5.3 | [GNU GPL v3 or later](LICENSE) |
+| Version | Checks | Moodle | Licence |
+|:--|:--|:--|:--|
+| [![Latest release](https://img.shields.io/github/v/release/nexterday/moodle-quizaccess_practice?include_prereleases&style=flat-square&label=&color=57534c)](https://github.com/nexterday/moodle-quizaccess_practice/releases) beta | [![Result of the latest checks](https://img.shields.io/github/actions/workflow/status/nexterday/moodle-quizaccess_practice/ci.yml?branch=main&style=flat-square&label=&color=57534c)](https://github.com/nexterday/moodle-quizaccess_practice/actions/workflows/ci.yml) | 5.0 to 5.3 | [GNU GPL v3 or later](LICENSE) |
 
 Copyright 2027 [Nexterday](https://github.com/nexterday). Use at your own risk.
