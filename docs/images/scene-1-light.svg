@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 264" role="img" aria-labelledby="t">
+<title id="t">Three steps. A line at the top says: drag a word into the gap. The student drags the word ampere into the gap and the line says: done. At the end the answers are deleted, and only the list of what was tried is kept.</title>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<rect x="2" y="16" width="284" height="242" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="16" y="4" width="181" height="24" fill="#ffffff"/>
+<text x="24" y="22" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">1 one small task</text>
+<rect x="20" y="50" width="248" height="32" fill="none" stroke="#0f766e" stroke-width="2"/>
+<text x="30" y="71" font-size="15" font-weight="700" fill="#0f766e" text-anchor="start" xml:space="preserve">Drag a word</text>
+<text x="26" y="117" font-size="15" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">Current is in</text>
+<rect x="152" y="98" width="80" height="28" rx="3" fill="none" stroke="#8c959f" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="26" y="156" width="80" height="28" rx="3" fill="none" stroke="#8c959f" stroke-width="2"/>
+<text x="66.0" y="175" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle" xml:space="preserve">ampere</text>
+<text x="20" y="208" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">A line says what to do.</text>
+<text x="20" y="231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">The question is easy.</text>
+<path d="M303 147l-12-9v18z" fill="#59636e"/>
+<rect x="308" y="16" width="284" height="242" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="322" y="4" width="232" height="24" fill="#ffffff"/>
+<text x="330" y="22" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">2 it ticks itself off</text>
+<rect x="326" y="50" width="248" height="32" fill="none" stroke="#0f766e" stroke-width="2"/>
+<text x="336" y="71" font-size="15" font-weight="700" fill="#0f766e" text-anchor="start" xml:space="preserve">Well done</text>
+<text x="332" y="117" font-size="15" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">Current is in</text>
+<rect x="458" y="98" width="80" height="28" rx="3" fill="none" stroke="#0f766e" stroke-width="2"/>
+<text x="498.0" y="117" font-size="15" font-weight="700" fill="#0f766e" text-anchor="middle" xml:space="preserve">ampere</text>
+<path d="M332 170l8 9l16-19" fill="none" stroke="#0f766e" stroke-width="3.4"/>
+<text x="368" y="176" font-size="15" font-weight="700" fill="#0f766e" text-anchor="start" xml:space="preserve">done</text>
+<text x="326" y="208" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">The student just does it.</text>
+<text x="326" y="231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">Then comes the next one.</text>
+<path d="M609 147l-12-9v18z" fill="#59636e"/>
+<rect x="614" y="16" width="284" height="242" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="628" y="4" width="212" height="24" fill="#ffffff"/>
+<text x="636" y="22" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">3 nothing is marked</text>
+<text x="638" y="76" font-size="15" font-weight="400" fill="#59636e" text-anchor="start" text-decoration="line-through" xml:space="preserve">answers</text>
+<text x="734" y="76" font-size="15" font-weight="400" fill="#59636e" text-anchor="start" xml:space="preserve">deleted</text>
+<path d="M638 112l7 8l13-16" fill="none" stroke="#0f766e" stroke-width="3"/>
+<text x="670" y="117" font-size="15" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">dragging</text>
+<path d="M638 142l7 8l13-16" fill="none" stroke="#0f766e" stroke-width="3"/>
+<text x="670" y="147" font-size="15" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">flag a question</text>
+<path d="M638 172l7 8l13-16" fill="none" stroke="#0f766e" stroke-width="3"/>
+<text x="670" y="177" font-size="15" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">hand in</text>
+<text x="632" y="208" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">Only what was tried is</text>
+<text x="632" y="231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">kept. No grade.</text>
+</g>
+</svg>

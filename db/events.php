@@ -36,3 +36,15 @@ foreach ($names as $name) {
         'callback' => '\quizaccess_practice\observer::slots_changed',
     ];
 }
+$names = [
+    'course_deleted' => 'course_deleted',
+    'course_reset_ended' => 'course_reset',
+    'user_deleted' => 'user_deleted',
+    'group_deleted' => 'group_deleted',
+];
+foreach ($names as $name => $method) {
+    $observers[] = [
+        'eventname' => "\\core\\event\\$name",
+        'callback' => "\\quizaccess_practice\\observer::$method",
+    ];
+}

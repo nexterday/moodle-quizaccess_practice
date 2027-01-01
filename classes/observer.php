@@ -25,6 +25,7 @@
 
 namespace quizaccess_practice;
 
+use quizaccess_practice\local\cleaner;
 use quizaccess_practice\local\quiz_reader;
 
 /**
@@ -39,5 +40,45 @@ final class observer {
     public static function slots_changed(\core\event\base $event): void {
         // New page numbers for the whole quiz come with the quiz itself as their object.
         quiz_reader::forget((int) ($event->other['quizid'] ?? $event->objectid));
+    }
+
+    /**
+     * A course was deleted.
+     *
+     * @param \core\event\course_deleted $event the event
+     */
+    public static function course_deleted(\core\event\course_deleted $event): void {
+        cleaner::delete_course((int) $event->objectid);
+    }
+
+    /**
+     * A course was reset. With the attempts, the practice runs go too: the next people start from the beginning.
+     *
+     * @param \core\event\course_reset_ended $event the event
+     */
+    public static function course_reset(\core\event\course_reset_ended $event): void {
+        $options = (array) $event->other['reset_options'];
+        if (!empty($options['reset_quiz_attempts'])) {
+            cleaner::reset_course((int) $event->courseid);
+        }
+    }
+
+    /**
+     * A person was deleted.
+     *
+     * @param \core\event\user_deleted $event the event
+     */
+    public static function user_deleted(\core\event\user_deleted $event): void {
+        cleaner::delete_people('userid = :userid', ['userid' => $event->objectid]);
+    }
+
+    /**
+     * A group was deleted.
+     *
+     * @param \core\event\group_deleted $event the event
+     */
+    public static function group_deleted(\core\event\group_deleted $event): void {
+        global $DB;
+        $DB->delete_records('quizaccess_practice_exempt', ['groupid' => $event->objectid]);
     }
 }

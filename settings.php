@@ -60,4 +60,16 @@ if ($ADMIN->fulltree) {
         new lang_string('sitepage_desc', 'quizaccess_practice', $CFG->wwwroot . '/mod/quiz/accessrule/practice/practice.php'),
         0
     ));
+    $settings->add(new admin_setting_configselect(
+        'quizaccess_practice/keepdays',
+        new lang_string('keepdays', 'quizaccess_practice'),
+        new lang_string('keepdays_desc', 'quizaccess_practice'),
+        1095,
+        [
+            365 => new lang_string('numyear', 'core', 1),
+            730 => new lang_string('numyears', 'core', 2),
+            1095 => new lang_string('numyears', 'core', 3),
+            0 => new lang_string('keepdays_forever', 'quizaccess_practice'),
+        ]
+    ));
 }
