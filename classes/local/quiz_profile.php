@@ -57,6 +57,17 @@ final class quiz_profile {
     }
 
     /**
+     * The same quiz with other techniques.
+     *
+     * @param string[] $certain techniques that every attempt needs
+     * @param string[] $possible techniques that only a question drawn at random may bring
+     * @return self
+     */
+    public function with_techniques(array $certain, array $possible): self {
+        return new self($certain, $possible, $this->behaviour, $this->free, $this->paged, $this->timelimit);
+    }
+
+    /**
      * All ways to answer, those of random questions included.
      *
      * @return string[]

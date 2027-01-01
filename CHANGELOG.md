@@ -11,3 +11,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - Sample questions for 14 ways to answer, from physics, IT and engineering, translatable through the language pack.
 - Reading a quiz: techniques of fixed and random questions, navigation, pages, time limit and question behaviour.
 - Hook `collect_samples` for question types that bring their own sample.
+- Practice run with the pages, navigation and clock of the quiz. Its answers are deleted at the end.
+- Coach line: one small task at a time, ticked off by itself. Works without JavaScript too.
+- Result card with what was tried, what is missing and what did not work.
+- A check before each page is sent, so an outage or an ended login does not cost an answer.

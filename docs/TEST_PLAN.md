@@ -15,6 +15,8 @@ vendor/bin/phpunit --testsuite quizaccess_practice_testsuite --fail-on-warning -
 vendor/bin/phpunit --filter test_files_belong_to_the_owner_of_the_run mod/quiz/accessrule/practice/tests/own_usage_test.php
 ```
 
+Browser tests: `php admin/tool/behat/cli/init.php`, then `vendor/bin/behat --tags=@quizaccess_practice`.
+
 A pass ends with `OK (... tests, ... assertions)`. Static checks: `moodle-plugin-ci phplint`, `phpcs --max-warnings 0`, `phpdoc --max-warnings 0`, `phpmd`, `validate`, `savepoints`, `mustache`, `grunt`.
 
 ## Cases
@@ -34,6 +36,26 @@ A pass ends with `OK (... tests, ... assertions)`. Static checks: `moodle-plugin
 - [ ] TP-22 Add a question of a new type to a quiz, or remove one. The next visit knows it at once. A question changed inside of its bank is seen after ten minutes at the latest.
 - [ ] TP-23 Uninstall a question type that a quiz uses. The quiz page opens, the other techniques are still there.
 - [ ] TP-24 A question type that brings its own sample through the hook `collect_samples` is practised with it.
+
+### Practising
+
+- [ ] TP-30 Anna opens the practice run of a quiz with all question types and does what the coach line asks, from "Choose True or False" to "Submit all and finish". Each task ticks itself off within a second and the next one appears. The result says "You have tried everything".
+- [ ] TP-31 The same with a phone of 390 pixels: nothing is wider than the page, and the coach line stays in sight while scrolling.
+- [ ] TP-32 Press "This does not work for me" at one task. The result names it "Did not work" and advises to tell the teacher. "Practise what is missing" brings only this task, on a question it can be done with.
+- [ ] TP-33 A quiz with sequential navigation: no "Previous page", no task to go back, and an earlier page in the address leads to the present one.
+- [ ] TP-34 A quiz with certainty based marking and immediate feedback: the tasks "Say how certain you are" and "Check" come up and are recognised.
+- [ ] TP-35 Let the clock run out. The answers of the page are saved, a note says what would happen in the exam, and one can go on.
+- [ ] TP-36 Switch JavaScript off. The button "Done" ticks a task off, and the whole run works.
+- [ ] TP-37 Use the keyboard only, then a screen reader. Each new task is read out once, and the focus is never lost.
+
+### Faults and misuse
+
+- [ ] TP-40 Stop the web server while a question is open and press "Next page". After at most six seconds a message says that there is no connection. The answer is still there, and the button works again once the server is back. The same with an answer 503 and with a server that accepts the request but never answers.
+- [ ] TP-41 Log out in another tab, then press "Next page". The message says that the login has ended.
+- [ ] TP-42 Open the same run in two tabs, answer and send in both. The second one says that the page was out of date, and the first answer stays. Hand in in both tabs: one result, no error.
+- [ ] TP-43 Double click on "Start the practice run". There is one run.
+- [ ] TP-44 Open `run.php?id=` with the number of the run of somebody else, as a student and as a teacher. Both are refused, with the same words as for a number that does not exist.
+- [ ] TP-45 Open the practice page as a visitor, as a guest, as somebody outside of the course and for a hidden quiz. Nobody gets in.
 
 ### Separation from the quiz
 

@@ -1,0 +1,121 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quizaccess_practice/practice
+
+    Start page and result card.
+
+    @package    quizaccess_practice
+    @copyright  2027 Nexterday {@link https://github.com/nexterday}
+    @author     Nexterday
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Context variables required for this template:
+    * action - address the form is sent to
+    * sesskey - session key
+    * backurl - address to return to
+    * start - what is going to happen, or
+    * result - what was tried
+
+    Example context (json):
+    {
+        "action": "practice.php?cmid=5",
+        "sesskey": "abc",
+        "backurl": "view.php?id=5",
+        "quiz": true,
+        "intro": "",
+        "preview": false,
+        "start": {
+            "continue": false,
+            "minutes": 4,
+            "skills": [
+                {"name": "Choose one answer", "possible": false},
+                {"name": "Drag words into a text", "possible": true}
+            ],
+            "facts": ["You can go back to earlier questions."],
+            "missing": ""
+        }
+    }
+}}
+<div class="quizaccess-practice-card card mx-auto">
+    <div class="card-body p-4">
+        {{#start}}
+            <h2 class="mb-2">{{#str}} start_heading, quizaccess_practice {{/str}}</h2>
+            <p class="fs-5 mb-3">{{#str}} start_lead, quizaccess_practice, {{minutes}} {{/str}}</p>
+            {{#intro}}<div class="mb-3">{{{intro}}}</div>{{/intro}}
+            {{#skills.0}}
+                <h3 class="h5">{{#str}} start_skills, quizaccess_practice {{/str}}</h3>
+                <ul class="quizaccess-practice-skills list-unstyled mb-3">
+                    {{#skills}}
+                        <li>{{name}}{{#possible}} <span class="text-body-secondary">({{#str}} start_possible, quizaccess_practice {{/str}})</span>{{/possible}}</li>
+                    {{/skills}}
+                </ul>
+            {{/skills.0}}
+            <h3 class="h5">{{#str}} start_good, quizaccess_practice {{/str}}</h3>
+            <ul class="mb-4">
+                <li>{{#str}} start_harmless, quizaccess_practice {{/str}}</li>
+                {{#facts}}<li>{{.}}</li>{{/facts}}
+            </ul>
+            {{#missing}}
+                <p class="alert alert-info">{{#str}} start_missing, quizaccess_practice, {{missing}} {{/str}}</p>
+            {{/missing}}
+            <form method="post" action="{{action}}" class="d-flex flex-wrap gap-2">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                <input type="hidden" name="action" value="start">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    {{#continue}}{{#str}} continue_run, quizaccess_practice {{/str}}{{/continue}}
+                    {{^continue}}{{#str}} start_run, quizaccess_practice {{/str}}{{/continue}}
+                </button>
+                <a href="{{backurl}}" class="btn btn-link btn-lg">{{#str}} back {{/str}}</a>
+            </form>
+        {{/start}}
+        {{#result}}
+            <h2 class="mb-2">
+                {{#complete}}{{#str}} result_complete, quizaccess_practice {{/str}}{{/complete}}
+                {{^complete}}{{#str}} result_partly, quizaccess_practice {{/str}}{{/complete}}
+            </h2>
+            <p class="fs-5 mb-3">{{#str}} result_count, quizaccess_practice, {"tried": {{tried}}, "total": {{total}}} {{/str}}</p>
+            <ul class="quizaccess-practice-skills quizaccess-practice-result list-unstyled mb-3">
+                {{#skills}}
+                    <li class="{{#done}}done{{/done}}{{#trouble}}trouble{{/trouble}}">
+                        <span class="quizaccess-practice-mark" aria-hidden="true"></span>
+                        <span>{{name}}</span>
+                        <span class="text-body-secondary ms-auto">
+                            {{#done}}{{#str}} state_done, quizaccess_practice {{/str}}{{/done}}
+                            {{#trouble}}{{#str}} state_trouble, quizaccess_practice {{/str}}{{/trouble}}
+                            {{^done}}{{^trouble}}{{#str}} state_open, quizaccess_practice {{/str}}{{/trouble}}{{/done}}
+                        </span>
+                    </li>
+                {{/skills}}
+            </ul>
+            {{#trouble}}<p class="alert alert-warning">{{#str}} result_trouble, quizaccess_practice {{/str}}</p>{{/trouble}}
+            <p class="text-body-secondary">{{#str}} result_deleted, quizaccess_practice {{/str}}</p>
+            <form method="post" action="{{action}}" class="d-flex flex-wrap gap-2">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                {{#complete}}
+                    <a href="{{backurl}}" class="btn btn-primary btn-lg">{{#quiz}}{{#str}} back_to_quiz, quizaccess_practice {{/str}}{{/quiz}}{{^quiz}}{{#str}} back {{/str}}{{/quiz}}</a>
+                    <button type="submit" name="action" value="start" class="btn btn-secondary btn-lg">{{#str}} again_all, quizaccess_practice {{/str}}</button>
+                {{/complete}}
+                {{^complete}}
+                    <button type="submit" name="action" value="missing" class="btn btn-primary btn-lg">{{#str}} again_missing, quizaccess_practice {{/str}}</button>
+                    <button type="submit" name="action" value="start" class="btn btn-secondary btn-lg">{{#str}} again_all, quizaccess_practice {{/str}}</button>
+                    <a href="{{backurl}}" class="btn btn-link btn-lg">{{#quiz}}{{#str}} back_to_quiz, quizaccess_practice {{/str}}{{/quiz}}{{^quiz}}{{#str}} back {{/str}}{{/quiz}}</a>
+                {{/complete}}
+            </form>
+        {{/result}}
+    </div>
+</div>

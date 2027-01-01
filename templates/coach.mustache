@@ -1,0 +1,53 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quizaccess_practice/coach
+
+    The coach line: one small task at a time.
+
+    @package    quizaccess_practice
+    @copyright  2027 Nexterday {@link https://github.com/nexterday}
+    @author     Nexterday
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    The buttons send the page when JavaScript is off. With JavaScript, the task ticks itself off.
+
+    Context variables required for this template:
+    * form - id of the form the buttons send; left out in the example, because it is not part of this template
+    * text - the present task
+    * skill - its technique, empty when nothing is open on this page
+    * manual - whether the buttons make sense for it
+    * tasks - all open tasks of this page, as JSON
+    * after - sentence for the time when all are done
+
+    Example context (json):
+    {
+        "text": "Choose an answer.",
+        "skill": "chooseone",
+        "manual": true,
+        "tasks": "[]",
+        "after": "Well done. Go on to the next question."
+    }
+}}
+<div class="quizaccess-practice-coach {{^skill}}done{{/skill}}" data-region="coach" data-tasks="{{tasks}}" data-after="{{after}}">
+    <span class="quizaccess-practice-mark" aria-hidden="true"></span>
+    <p class="quizaccess-practice-task mb-0" role="status" data-region="task">{{text}}</p>
+    <span class="quizaccess-practice-actions" data-region="actions" {{^manual}}hidden{{/manual}}>
+        <button type="submit" {{#form}}form="{{form}}"{{/form}} name="tick" value="{{skill}}" class="btn btn-sm btn-secondary" data-action="tick">{{#str}} coach_tick, quizaccess_practice {{/str}}</button>
+        <button type="submit" {{#form}}form="{{form}}"{{/form}} name="notwork" value="{{skill}}" class="btn btn-sm btn-link" data-action="trouble">{{#str}} coach_trouble, quizaccess_practice {{/str}}</button>
+    </span>
+</div>

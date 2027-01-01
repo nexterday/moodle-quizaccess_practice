@@ -48,6 +48,17 @@ final class sample_library {
     private const LOCK_WAIT = 20;
 
     /**
+     * Whether a technique can be practised. Creates nothing.
+     *
+     * @param string $skill name of the technique
+     * @return bool
+     */
+    public static function has_sample(string $skill): bool {
+        return in_array($skill, sample_source::get_skills(), true)
+            || sample_source::get_foreign($skill, current_language()) !== null;
+    }
+
+    /**
      * The question to practise a technique with.
      *
      * @param string $skill name of the technique

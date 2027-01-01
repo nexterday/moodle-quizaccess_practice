@@ -1,0 +1,73 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quizaccess_practice/navigation
+
+    Navigation between the questions, as in the quiz.
+
+    @package    quizaccess_practice
+    @copyright  2027 Nexterday {@link https://github.com/nexterday}
+    @author     Nexterday
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Each button sends the page first, so no answer is lost. This needs no JavaScript.
+
+    Context variables required for this template:
+    * form - id of the form the buttons send; left out in the example, because it is not part of this template
+    * buttons - one for each question
+    * overview - whether the overview is shown
+    * method - free or sequential
+    * pages - number of the overview page
+    * single - whether all questions are on one page
+
+    Example context (json):
+    {
+        "buttons": [
+            {"number": 1, "page": 0, "current": true, "state": "notyetanswered", "status": "Not yet answered", "flagged": false, "reachable": true, "url": "run.php?id=1&page=0", "overview": false}
+        ],
+        "overview": false,
+        "method": "free",
+        "pages": 1,
+        "single": false
+    }
+}}
+<div class="qn_buttons clearfix {{#single}}allquestionsononepage{{/single}}{{^single}}multipages{{/single}}">
+    {{#buttons}}
+        {{#reachable}}
+            {{#overview}}
+                <a href="{{url}}" class="qnbutton {{state}} {{method}} btn {{#flagged}}flagged{{/flagged}}" title="{{#str}} questionx, question, {{number}} {{/str}} - {{status}}">
+                    {{> quizaccess_practice/navigation_button }}
+                </a>
+            {{/overview}}
+            {{^overview}}
+                <button type="submit" {{#form}}form="{{form}}"{{/form}} name="goto" value="{{page}}" data-slot="{{number}}" class="qnbutton {{state}} {{method}} btn {{#current}}thispage{{/current}} {{#flagged}}flagged{{/flagged}}" title="{{#str}} questionx, question, {{number}} {{/str}} - {{status}}">
+                    {{> quizaccess_practice/navigation_button }}
+                </button>
+            {{/overview}}
+        {{/reachable}}
+        {{^reachable}}
+            <span data-slot="{{number}}" class="qnbutton {{state}} {{method}} btn {{#current}}thispage{{/current}} {{#flagged}}flagged{{/flagged}}" title="{{#str}} questionx, question, {{number}} {{/str}} - {{status}}">
+                {{> quizaccess_practice/navigation_button }}
+            </span>
+        {{/reachable}}
+    {{/buttons}}
+</div>
+{{^overview}}
+    <div class="othernav">
+        <button type="submit" {{#form}}form="{{form}}"{{/form}} name="goto" value="{{pages}}" class="btn btn-link p-0 endtestlink">{{#str}} endtest, quiz {{/str}}</button>
+    </div>
+{{/overview}}
