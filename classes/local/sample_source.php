@@ -25,6 +25,8 @@
 
 namespace quizaccess_practice\local;
 
+use quizaccess_practice\hook\collect_samples;
+
 /**
  * Reads the samples in the folder "samples" and fills in the texts of a language.
  *
@@ -49,6 +51,22 @@ final class sample_source {
     }
 
     /**
+     * What another plugin brings for its question type.
+     *
+     * @param string $skill name of the technique
+     * @param string $lang language of the texts
+     * @return array|null with the keys xml and task
+     */
+    public static function get_foreign(string $skill, string $lang): ?array {
+        if (!str_starts_with($skill, techniques::OTHER)) {
+            return null;
+        }
+        $hook = new collect_samples($lang);
+        \core\di::get(\core\hook\manager::class)->dispatch($hook);
+        return $hook->get(substr($skill, strlen(techniques::OTHER)));
+    }
+
+    /**
      * The question of a technique in Moodle XML.
      *
      * @param string $skill name of the technique
@@ -57,7 +75,7 @@ final class sample_source {
      */
     public static function get_xml(string $skill, string $lang): ?string {
         if (!in_array($skill, self::get_skills(), true)) {
-            return null;
+            return self::get_foreign($skill, $lang)['xml'] ?? null;
         }
         $manager = get_string_manager();
         return preg_replace_callback('/\{\{(file:)?([a-z0-9_.]+)\}\}/', function (array $match) use ($skill, $lang, $manager) {

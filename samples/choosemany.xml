@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="multichoice">
+    <name><text>{{title}}</text></name>
+    <questiontext format="html"><text>{{text}}</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>false</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <answer fraction="50" format="html"><text>{{card}}</text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="-50" format="html"><text>{{fan}}</text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="50" format="html"><text>{{drive}}</text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="-50" format="html"><text>{{cable}}</text><feedback format="html"><text></text></feedback></answer>
+  </question>
+</quiz>

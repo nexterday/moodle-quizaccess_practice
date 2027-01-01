@@ -8,3 +8,6 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 - Sample questions in a category of their own that no question bank shows.
 - Files of sample questions for the person who owns the practice run.
+- Sample questions for 14 ways to answer, from physics, IT and engineering, translatable through the language pack.
+- Reading a quiz: techniques of fixed and random questions, navigation, pages, time limit and question behaviour.
+- Hook `collect_samples` for question types that bring their own sample.

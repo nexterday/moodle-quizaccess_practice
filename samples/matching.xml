@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="match">
+    <name><text>{{title}}</text></name>
+    <questiontext format="html"><text>{{text}}</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <shuffleanswers>true</shuffleanswers>
+    <subquestion format="html"><text>{{force}}</text><answer><text>{{newton}}</text></answer></subquestion>
+    <subquestion format="html"><text>{{power}}</text><answer><text>{{watt}}</text></answer></subquestion>
+    <subquestion format="html"><text>{{voltage}}</text><answer><text>{{volt}}</text></answer></subquestion>
+  </question>
+</quiz>

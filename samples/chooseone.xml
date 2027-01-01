@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="multichoice">
+    <name><text>{{title}}</text></name>
+    <questiontext format="html"><text>{{text}}</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <answer fraction="100" format="html"><text>{{ampere}}</text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text>{{kelvin}}</text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text>{{metre}}</text><feedback format="html"><text></text></feedback></answer>
+  </question>
+</quiz>
