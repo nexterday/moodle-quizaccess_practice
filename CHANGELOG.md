@@ -20,3 +20,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - Reminders some days before the opening, for those who have not practised.
 - Practice pages for a course and for the whole site, without a quiz.
 - Presets in the settings of the quiz, with a default and a lock for the site.
+- A page for staff shows who has practised and what did not work, within the own groups, with filters and a download.
+- People and groups can be let through with a reason.
+- Own sample questions for a course or the site. A question that a quiz uses, or may draw at random, is never shown.
+- Source for own reports.

@@ -41,9 +41,32 @@ Styles of Exam practice run. Colours come from Bootstrap, so light and dark mode
         grid-template-columns: auto 1fr;
     }
 
-    .quizaccess-practice-hint .btn {
+    .quizaccess-practice-hint-buttons {
         grid-column: 2;
         justify-self: start;
+    }
+}
+
+.quizaccess-practice-exemptions li,
+.quizaccess-practice-samples li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) auto;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    padding: 0.5rem 0;
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid var(--bs-border-color);
+}
+
+.quizaccess-practice-samples-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+@media (max-width: 767.98px) {
+    .quizaccess-practice-exemptions li,
+    .quizaccess-practice-samples li {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 

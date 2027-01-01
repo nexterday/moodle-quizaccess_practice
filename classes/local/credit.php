@@ -62,21 +62,32 @@ final class credit {
      */
     public static function get_tried(int $userid, scope $scope): array {
         global $DB;
-        $params = ['userid' => $userid];
-        $where = 'userid = :userid';
-        switch ($scope->settings->get('validity')) {
-            case settings::VALID_QUIZ:
-                $where .= ' AND quizid = :quizid AND courseid = :courseid';
-                $params += ['quizid' => $scope->get_quiz_id(), 'courseid' => $scope->get_course_id()];
-                break;
-            case settings::VALID_COURSE:
-                $where .= ' AND courseid = :courseid';
-                $params['courseid'] = $scope->get_course_id();
-                break;
-            default:
-                $where .= ' AND (timelast > :since OR timetrouble > :since2)';
-                $params['since'] = $params['since2'] = \core\di::get(\core\clock::class)->time() - self::YEAR;
-        }
-        return $DB->get_fieldset_sql("SELECT DISTINCT skill FROM {quizaccess_practice_skill} WHERE $where", $params);
+        [$where, $params] = self::get_where($scope->settings, $scope->get_course_id(), $scope->get_quiz_id(), 'practice');
+        $sql = "SELECT DISTINCT skill FROM {quizaccess_practice_skill} WHERE userid = :userid AND $where";
+        return $DB->get_fieldset_sql($sql, ['userid' => $userid] + $params);
+    }
+
+    /**
+     * Condition for the rows that count, for one person as for the staff page.
+     *
+     * @param settings $settings settings of the practice run
+     * @param int $courseid number of the course, 0 for the site
+     * @param int $quizid number of the quiz, 0 without one
+     * @param string $prefix beginning of the names of the values
+     * @return array condition and its values
+     */
+    public static function get_where(settings $settings, int $courseid, int $quizid, string $prefix): array {
+        $since = \core\di::get(\core\clock::class)->time() - self::YEAR;
+        return match ($settings->get('validity')) {
+            settings::VALID_QUIZ => [
+                "quizid = :{$prefix}quizid AND courseid = :{$prefix}courseid",
+                ["{$prefix}quizid" => $quizid, "{$prefix}courseid" => $courseid],
+            ],
+            settings::VALID_COURSE => ["courseid = :{$prefix}courseid", ["{$prefix}courseid" => $courseid]],
+            default => [
+                "(timelast > :{$prefix}since1 OR timetrouble > :{$prefix}since2)",
+                ["{$prefix}since1" => $since, "{$prefix}since2" => $since],
+            ],
+        };
     }
 }

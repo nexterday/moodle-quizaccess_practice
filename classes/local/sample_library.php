@@ -51,11 +51,13 @@ final class sample_library {
      * Whether a technique can be practised. Creates nothing.
      *
      * @param string $skill name of the technique
+     * @param int $courseid number of the course, 0 for the site
      * @return bool
      */
-    public static function has_sample(string $skill): bool {
+    public static function has_sample(string $skill, int $courseid = 0): bool {
         return in_array($skill, sample_source::get_skills(), true)
-            || sample_source::get_foreign($skill, current_language()) !== null;
+            || sample_source::get_foreign($skill, current_language()) !== null
+            || own_samples::get_question_id($skill, $courseid) !== null;
     }
 
     /**
@@ -195,6 +197,7 @@ final class sample_library {
             question_delete_question((int) $id);
         }
         $DB->delete_records('quizaccess_practice_sample', ['origin' => self::ORIGIN_PACKAGE]);
+        own_samples::delete_all(null);
         $contextid = context_system::instance()->id;
         $category = $DB->get_record('question_categories', ['contextid' => $contextid, 'idnumber' => self::CATEGORY]);
         if (!$category) {

@@ -26,6 +26,11 @@
 defined('MOODLE_INTERNAL') || die();
 
 if ($ADMIN->fulltree) {
+    $samples = html_writer::link(
+        new moodle_url('/mod/quiz/accessrule/practice/samples.php'),
+        get_string('samples_title', 'quizaccess_practice')
+    );
+    $settings->add(new admin_setting_heading('quizaccess_practice/samples', '', $samples));
     $presets = [];
     foreach (['off', 'offer', 'exam'] as $name) {
         $presets[$name] = new lang_string("preset_$name", 'quizaccess_practice');

@@ -215,7 +215,7 @@ final class scope {
     public function get_answering(): array {
         return array_values(array_filter(
             $this->get_profile()->get_answering(),
-            fn($skill) => sample_library::has_sample($skill)
+            fn($skill) => sample_library::has_sample($skill, $this->get_course_id())
         ));
     }
 
