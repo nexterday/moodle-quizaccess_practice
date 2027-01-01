@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="ddimageortext">
+    <name><text>{{title}}</text></name>
+    <questiontext format="html"><text>{{text}}</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <file name="circuit.png" encoding="base64">{{file:circuit.png}}</file>
+    <drag><no>1</no><text>{{battery}}</text><draggroup>1</draggroup></drag>
+    <drag><no>2</no><text>{{lamp}}</text><draggroup>1</draggroup></drag>
+    <drag><no>3</no><text>{{switch}}</text><draggroup>1</draggroup></drag>
+    <drop><text></text><no>1</no><choice>1</choice><xleft>20</xleft><ytop>132</ytop></drop>
+    <drop><text></text><no>2</no><choice>2</choice><xleft>420</xleft><ytop>132</ytop></drop>
+    <drop><text></text><no>3</no><choice>3</choice><xleft>224</xleft><ytop>20</ytop></drop>
+  </question>
+</quiz>
